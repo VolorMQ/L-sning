@@ -1,0 +1,84 @@
+
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            input.blank { font-size: 1em; padding: 2px 5px; margin: 0 2px; border: 2px solid #ccc; border-radius: 4px; }
+            input.correct { border-color: green; background-color: #d4ffd4; }
+            input.incorrect { border-color: red; background-color: #ffd4d4; }
+            button { margin-top: 20px; font-size: 1em; padding: 10px 20px; margin-right: 10px; cursor: pointer; }
+            .speak-btn { font-size: 1em; padding: 2px 6px; margin-left: 5px; }
+            .speak-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+            #answers { margin-top: 15px; font-style: italic; display: none; }
+            span { display: block; margin-bottom: 10px; }
+            label { display: block; margin-top: 20px; font-weight: bold; }
+            input[type=range] { width: 200px; margin-top: 5px; }
+            #rateValue { font-weight: normal; margin-left: 10px; }
+        </style>
+    </head>
+    <body>
+        <p><span>En dag i ugen var jeg på jagt efter en ny bog til min <input type="text" class="blank" data-answer="morfar" size="11" />. <button class="speak-btn" data-text="En dag i ugen var jeg på jagt efter en ny bog til min morfar." title="Afspil sætning" disabled>🔊</button></span> <span>Han elskede at læse og havde altid brug for nye bøger til sin bibliotek. <button class="speak-btn" data-text="Han elskede at læse og havde altid brug for nye bøger til sin bibliotek." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg vidste, at han havde været ved at blive træt af de samme gamle titler, så jeg besluttede mig for at <input type="text" class="blank" data-answer="tage" size="11" /> ham på en overraskelse. <button class="speak-btn" data-text="Jeg vidste, at han havde været ved at blive træt af de samme gamle titler, så jeg besluttede mig for at tage ham på en overraskelse." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg begyndte min tur i byen og gik <input type="text" class="blank" data-answer="først" size="11" /> til den nærmeste boghandel. <button class="speak-btn" data-text="Jeg begyndte min tur i byen og gik først til den nærmeste boghandel." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg vidste, at de havde et stort udvalg af bøger indenfor alle genreer, så jeg troede, det ville være en god idé at se, hvad de havde på lager. <button class="speak-btn" data-text="Jeg vidste, at de havde et stort udvalg af bøger indenfor alle genreer, så jeg troede, det ville være en god idé at se, hvad de havde på lager." title="Afspil sætning" disabled>🔊</button></span> <span>Da jeg kom ind i butikken, blev jeg overrasket over den store mængde af bøger, der stod på hyldene. <button class="speak-btn" data-text="Da jeg kom ind i butikken, blev jeg overrasket over den store mængde af bøger, der stod på hyldene." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg begyndte at bladre gennem titlerne og fandt en række interessante værker, som jeg mente min <input type="text" class="blank" data-answer="morfar" size="11" /> ville kunne nyde. <button class="speak-btn" data-text="Jeg begyndte at bladre gennem titlerne og fandt en række interessante værker, som jeg mente min morfar ville kunne nyde." title="Afspil sætning" disabled>🔊</button></span> <span>Efter at have fundet nogle potentielle valg, fortsatte jeg til den næste boghandel i byen. <button class="speak-btn" data-text="Efter at have fundet nogle potentielle valg, fortsatte jeg til den næste boghandel i byen." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg havde hørt om denne butik fra venner og troede, at de måske havde et lidt mere unikt udvalg end den første boghandler. <button class="speak-btn" data-text="Jeg havde hørt om denne butik fra venner og troede, at de måske havde et lidt mere unikt udvalg end den første boghandler." title="Afspil sætning" disabled>🔊</button></span> <span>Da jeg kom ind i butikken, blev jeg overrasket over den store mængde af specialiseret litteratur, der stod på hyldene. <button class="speak-btn" data-text="Da jeg kom ind i butikken, blev jeg overrasket over den store mængde af specialiseret litteratur, der stod på hyldene." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg fandt en række bøger om historie og biografier, som jeg mente min <input type="text" class="blank" data-answer="morfar" size="11" /> ville kunne interessere sig for. <button class="speak-btn" data-text="Jeg fandt en række bøger om historie og biografier, som jeg mente min morfar ville kunne interessere sig for." title="Afspil sætning" disabled>🔊</button></span> <span>Efter at have fundet nogle flere potentielle valg, fortsatte jeg tilbage hjem og overvejede mine muligheder. <button class="speak-btn" data-text="Efter at have fundet nogle flere potentielle valg, fortsatte jeg tilbage hjem og overvejede mine muligheder." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg havde nu to eller tre bøger, der syntes at være i orden, men jeg var stadig ikke sikker på, hvilken af dem min <input type="text" class="blank" data-answer="morfar" size="11" /> ville foretrække mest. <button class="speak-btn" data-text="Jeg havde nu to eller tre bøger, der syntes at være i orden, men jeg var stadig ikke sikker på, hvilken af dem min morfar ville foretrække mest." title="Afspil sætning" disabled>🔊</button></span> <span>Da jeg kom hjem, fortalte jeg min mor om min tur og de bøger, jeg havde fundet. <button class="speak-btn" data-text="Da jeg kom hjem, fortalte jeg min mor om min tur og de bøger, jeg havde fundet." title="Afspil sætning" disabled>🔊</button></span> <span>Hun foreslog, at vi skulle <input type="text" class="blank" data-answer="tage" size="11" /> en tur til den nærmeste bibliotek for at se, hvad de havde på lager. <button class="speak-btn" data-text="Hun foreslog, at vi skulle tage en tur til den nærmeste bibliotek for at se, hvad de havde på lager." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg syntes det var en god idé, så vi tog af sted. <button class="speak-btn" data-text="Jeg syntes det var en god idé, så vi tog af sted." title="Afspil sætning" disabled>🔊</button></span> <span>Da vi kom ind i biblioteket, blev jeg overrasket over den store mængde af bøger, der stod på hyldene. <button class="speak-btn" data-text="Da vi kom ind i biblioteket, blev jeg overrasket over den store mængde af bøger, der stod på hyldene." title="Afspil sætning" disabled>🔊</button></span> <span>Vi begyndte at bladre gennem titlerne og fandt en række interessante værker, som min <input type="text" class="blank" data-answer="morfar" size="11" /> ikke havde set før. <button class="speak-btn" data-text="Vi begyndte at bladre gennem titlerne og fandt en række interessante værker, som min morfar ikke havde set før." title="Afspil sætning" disabled>🔊</button></span> <span>Efter et par timer i biblioteket, valgte vi endelig den perfekte bog til ham. <button class="speak-btn" data-text="Efter et par timer i biblioteket, valgte vi endelig den perfekte bog til ham." title="Afspil sætning" disabled>🔊</button></span> <span>Da jeg kom hjem med bogen, var min <input type="text" class="blank" data-answer="morfar" size="11" /> overrasket og <input type="text" class="blank" data-answer="taknemmelig" size="11" /> for mit indkøb. <button class="speak-btn" data-text="Da jeg kom hjem med bogen, var min morfar overrasket og taknemmelig for mit indkøb." title="Afspil sætning" disabled>🔊</button></span> <span>Han elskede bogen og sagde, at det var en af de bedste gaver han havde modtaget i lang tid. <button class="speak-btn" data-text="Han elskede bogen og sagde, at det var en af de bedste gaver han havde modtaget i lang tid." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg syntes, det var en god følelse at have kunnet give ham noget, som han så gerne ville bruge. <button class="speak-btn" data-text="Jeg syntes, det var en god følelse at have kunnet give ham noget, som han så gerne ville bruge." title="Afspil sætning" disabled>🔊</button></span> <span>I denne historie har jeg beskrevet min tur til byen for at finde en ny bog til min <input type="text" class="blank" data-answer="morfar" size="11" />. <button class="speak-btn" data-text="I denne historie har jeg beskrevet min tur til byen for at finde en ny bog til min morfar." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg gik på jagt efter bøger i flere <input type="text" class="blank" data-answer="butikker" size="11" /> og biblioteker indtil jeg fandt den perfekte bog til ham. <button class="speak-btn" data-text="Jeg gik på jagt efter bøger i flere butikker og biblioteker indtil jeg fandt den perfekte bog til ham." title="Afspil sætning" disabled>🔊</button></span> <span>Min tur var en succes, da han elskede bogen og sagde, det var en af de bedste gaver han havde modtaget i lang tid. <button class="speak-btn" data-text="Min tur var en succes, da han elskede bogen og sagde, det var en af de bedste gaver han havde modtaget i lang tid." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg syntes, det var en god følelse at have kunnet give ham noget, som han så gerne ville bruge. <button class="speak-btn" data-text="Jeg syntes, det var en god følelse at have kunnet give ham noget, som han så gerne ville bruge." title="Afspil sætning" disabled>🔊</button></span> <span>Længere: Denne historie er skrevet på dansk og har en klar begyndelse, midte og slutning. <button class="speak-btn" data-text="Længere: Denne historie er skrevet på dansk og har en klar begyndelse, midte og slutning." title="Afspil sætning" disabled>🔊</button></span> <span>Fortællingen beskriver min tur til byen for at finde en ny bog til min <input type="text" class="blank" data-answer="morfar" size="11" /> og hvordan jeg valgte den perfekte bog til ham. <button class="speak-btn" data-text="Fortællingen beskriver min tur til byen for at finde en ny bog til min morfar og hvordan jeg valgte den perfekte bog til ham." title="Afspil sætning" disabled>🔊</button></span></p>
+        <button onclick="checkAnswers()">Tjek svar</button>
+        <button onclick="showAnswers()">Vis ord, der blev fjernet</button>
+        <div id="answers"><strong>Ord til udfyldning:</strong> <strong>først</strong>, <strong>butikker</strong>, <strong>tage</strong>, <strong>taknemmelig</strong>, <strong>morfar</strong></div>
+
+        <label for="rate">Hastighed (speed): <span id="rateValue">1.0</span></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+
+        <script>
+            function checkAnswers() {
+                let inputs = document.querySelectorAll('input.blank');
+                let allCorrect = true;
+                inputs.forEach(input => {
+                    let answer = input.dataset.answer.toLowerCase();
+                    let user = input.value.trim().toLowerCase();
+                    if(user === answer) {
+                        input.classList.add('correct');
+                        input.classList.remove('incorrect');
+                    } else {
+                        input.classList.add('incorrect');
+                        input.classList.remove('correct');
+                        allCorrect = false;
+                    }
+                });
+                
+                // Активируем или блокируем кнопки прослушивания
+                document.querySelectorAll('.speak-btn').forEach(btn => {
+                    btn.disabled = !allCorrect;
+                });
+            }
+
+            function showAnswers() {
+                document.getElementById('answers').style.display = 'block';
+            }
+
+            function speak(text) {
+                if (!('speechSynthesis' in window)) {
+                    alert("Din browser understøtter ikke tale-syntese.");
+                    return;
+                }
+                const rateInput = document.getElementById('rate');
+                const rate = parseFloat(rateInput.value);
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'da-DK';
+                utterance.rate = rate;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            }
+
+            document.getElementById('rate').addEventListener('input', function() {
+                document.getElementById('rateValue').textContent = this.value;
+            });
+
+            document.querySelectorAll('.speak-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const text = button.dataset.text;
+                    speak(text);
+                });
+            });
+        </script>
+    </body>
+    </html>
+    

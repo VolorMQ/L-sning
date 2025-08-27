@@ -1,0 +1,84 @@
+
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            input.blank { font-size: 1em; padding: 2px 5px; margin: 0 2px; border: 2px solid #ccc; border-radius: 4px; }
+            input.correct { border-color: green; background-color: #d4ffd4; }
+            input.incorrect { border-color: red; background-color: #ffd4d4; }
+            button { margin-top: 20px; font-size: 1em; padding: 10px 20px; margin-right: 10px; cursor: pointer; }
+            .speak-btn { font-size: 1em; padding: 2px 6px; margin-left: 5px; }
+            .speak-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+            #answers { margin-top: 15px; font-style: italic; display: none; }
+            span { display: block; margin-bottom: 10px; }
+            label { display: block; margin-top: 20px; font-weight: bold; }
+            input[type=range] { width: 200px; margin-top: 5px; }
+            #rateValue { font-weight: normal; margin-left: 10px; }
+        </style>
+    </head>
+    <body>
+        <p><span>Arbejdet er en del af menneskets liv siden dengang vi var jordbærer og samlede frugt i savannen. <button class="speak-btn" data-text="Arbejdet er en del af menneskets liv siden dengang vi var jordbærer og samlede frugt i savannen." title="Afspil sætning" disabled>🔊</button></span> <span>Arbejde betyder at bruge tid og energi på noget som har formål, og det kan være alt fra at plukke bønner til at skabe kunst. <button class="speak-btn" data-text="Arbejde betyder at bruge tid og energi på noget som har formål, og det kan være alt fra at plukke bønner til at skabe kunst." title="Afspil sætning" disabled>🔊</button></span> <span>I <input type="text" class="blank" data-answer="oldtidens" size="10" /> Egypten var arbejdet en del af den daglige rutine for de fleste mennesker. <button class="speak-btn" data-text="I oldtidens Egypten var arbejdet en del af den daglige rutine for de fleste mennesker." title="Afspil sætning" disabled>🔊</button></span> <span>De byggede <input type="text" class="blank" data-answer="pyramider" size="10" />, dyrkede jorden og fiskerede i <input type="text" class="blank" data-answer="nilen" size="10" />. <button class="speak-btn" data-text="De byggede pyramider, dyrkede jorden og fiskerede i Nilen." title="Afspil sætning" disabled>🔊</button></span> <span>Arbejdet var ikke bare noget man gjorde for at overleve, men også et mål på egen værdighed. <button class="speak-btn" data-text="Arbejdet var ikke bare noget man gjorde for at overleve, men også et mål på egen værdighed." title="Afspil sætning" disabled>🔊</button></span> <span>I middelalderen blev arbejdet en del af den sociale struktur. <button class="speak-btn" data-text="I middelalderen blev arbejdet en del af den sociale struktur." title="Afspil sætning" disabled>🔊</button></span> <span>De rige ejede jorden og de fattige arbetede på dem. <button class="speak-btn" data-text="De rige ejede jorden og de fattige arbetede på dem." title="Afspil sætning" disabled>🔊</button></span> <span>Arbejdere var bundet til jordene og kunne ikke flytte sig, hvis de ville have et job. <button class="speak-btn" data-text="Arbejdere var bundet til jordene og kunne ikke flytte sig, hvis de ville have et job." title="Afspil sætning" disabled>🔊</button></span> <span>Det var en tid hvor klasserne var skarpt adskilt. <button class="speak-btn" data-text="Det var en tid hvor klasserne var skarpt adskilt." title="Afspil sætning" disabled>🔊</button></span> <span>I industrialiseringens tid blev arbejdet mere mekaniseret og specialiseret. <button class="speak-btn" data-text="I industrialiseringens tid blev arbejdet mere mekaniseret og specialiseret." title="Afspil sætning" disabled>🔊</button></span> <span>Maskinerne tog over mange af de manuelle opgaver, og mennesker koncentrerede sig om at styre dem. <button class="speak-btn" data-text="Maskinerne tog over mange af de manuelle opgaver, og mennesker koncentrerede sig om at styre dem." title="Afspil sætning" disabled>🔊</button></span> <span>Arbejdere begyndte at organisere sig i fagforeninger for at sikre <input type="text" class="blank" data-answer="bedre" size="10" /> vilkår. <button class="speak-btn" data-text="Arbejdere begyndte at organisere sig i fagforeninger for at sikre bedre vilkår." title="Afspil sætning" disabled>🔊</button></span> <span>I dag er arbejdet en del af vores <input type="text" class="blank" data-answer="personlige" size="10" /> identitet. <button class="speak-btn" data-text="I dag er arbejdet en del af vores personlige identitet." title="Afspil sætning" disabled>🔊</button></span> <span>Vi kan vælge mellem flere job og har mere frihed end nogensinde før. <button class="speak-btn" data-text="Vi kan vælge mellem flere job og har mere frihed end nogensinde før." title="Afspil sætning" disabled>🔊</button></span> <span>Men vi skal også tage ansvar for vores egen udvikling og træning, hvis vi vil have succes i markedet. <button class="speak-btn" data-text="Men vi skal også tage ansvar for vores egen udvikling og træning, hvis vi vil have succes i markedet." title="Afspil sætning" disabled>🔊</button></span> <span>Arbejde er ikke bare noget man gør for at overleve, men det er en del af menneskets natur. <button class="speak-btn" data-text="Arbejde er ikke bare noget man gør for at overleve, men det er en del af menneskets natur." title="Afspil sætning" disabled>🔊</button></span> <span>Vi har altid arbejdet sammen med naturen, andre mennesker og vores egne drømme om at skabe et <input type="text" class="blank" data-answer="bedre" size="10" /> liv. <button class="speak-btn" data-text="Vi har altid arbejdet sammen med naturen, andre mennesker og vores egne drømme om at skabe et bedre liv." title="Afspil sætning" disabled>🔊</button></span> <span>Arbejdets form kan ændre sig, men dens betydning for os som mennesker vil altid være samme. <button class="speak-btn" data-text="Arbejdets form kan ændre sig, men dens betydning for os som mennesker vil altid være samme." title="Afspil sætning" disabled>🔊</button></span> <span>Afslutningsvis skal vi huske, at arbejdet er en del af vores identitet og værdighed. <button class="speak-btn" data-text="Afslutningsvis skal vi huske, at arbejdet er en del af vores identitet og værdighed." title="Afspil sætning" disabled>🔊</button></span> <span>Vi har alle brug for et mål i livet, og det kan være noget så simpelt som at skabe noget nyt eller hjælpe andre mennesker. <button class="speak-btn" data-text="Vi har alle brug for et mål i livet, og det kan være noget så simpelt som at skabe noget nyt eller hjælpe andre mennesker." title="Afspil sætning" disabled>🔊</button></span> <span>Arbejde er ikke bare noget man gør for at overleve, men det er en del af vores natur og identitet som mennesker. <button class="speak-btn" data-text="Arbejde er ikke bare noget man gør for at overleve, men det er en del af vores natur og identitet som mennesker." title="Afspil sætning" disabled>🔊</button></span></p>
+        <button onclick="checkAnswers()">Tjek svar</button>
+        <button onclick="showAnswers()">Vis ord, der blev fjernet</button>
+        <div id="answers"><strong>Ord til udfyldning:</strong> <strong>oldtidens</strong>, <strong>pyramider</strong>, <strong>personlige</strong>, <strong>bedre</strong>, <strong>nilen</strong></div>
+
+        <label for="rate">Hastighed (speed): <span id="rateValue">1.0</span></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+
+        <script>
+            function checkAnswers() {
+                let inputs = document.querySelectorAll('input.blank');
+                let allCorrect = true;
+                inputs.forEach(input => {
+                    let answer = input.dataset.answer.toLowerCase();
+                    let user = input.value.trim().toLowerCase();
+                    if(user === answer) {
+                        input.classList.add('correct');
+                        input.classList.remove('incorrect');
+                    } else {
+                        input.classList.add('incorrect');
+                        input.classList.remove('correct');
+                        allCorrect = false;
+                    }
+                });
+                
+                // Активируем или блокируем кнопки прослушивания
+                document.querySelectorAll('.speak-btn').forEach(btn => {
+                    btn.disabled = !allCorrect;
+                });
+            }
+
+            function showAnswers() {
+                document.getElementById('answers').style.display = 'block';
+            }
+
+            function speak(text) {
+                if (!('speechSynthesis' in window)) {
+                    alert("Din browser understøtter ikke tale-syntese.");
+                    return;
+                }
+                const rateInput = document.getElementById('rate');
+                const rate = parseFloat(rateInput.value);
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'da-DK';
+                utterance.rate = rate;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            }
+
+            document.getElementById('rate').addEventListener('input', function() {
+                document.getElementById('rateValue').textContent = this.value;
+            });
+
+            document.querySelectorAll('.speak-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const text = button.dataset.text;
+                    speak(text);
+                });
+            });
+        </script>
+    </body>
+    </html>
+    

@@ -1,0 +1,84 @@
+
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            input.blank { font-size: 1em; padding: 2px 5px; margin: 0 2px; border: 2px solid #ccc; border-radius: 4px; }
+            input.correct { border-color: green; background-color: #d4ffd4; }
+            input.incorrect { border-color: red; background-color: #ffd4d4; }
+            button { margin-top: 20px; font-size: 1em; padding: 10px 20px; margin-right: 10px; cursor: pointer; }
+            .speak-btn { font-size: 1em; padding: 2px 6px; margin-left: 5px; }
+            .speak-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+            #answers { margin-top: 15px; font-style: italic; display: none; }
+            span { display: block; margin-bottom: 10px; }
+            label { display: block; margin-top: 20px; font-weight: bold; }
+            input[type=range] { width: 200px; margin-top: 5px; }
+            #rateValue { font-weight: normal; margin-left: 10px; }
+        </style>
+    </head>
+    <body>
+        <p><span>Boligen er et af de mest centrale elementer i vores liv. <button class="speak-btn" data-text="Boligen er et af de mest centrale elementer i vores liv." title="Afspil sætning" disabled>🔊</button></span> <span>Det er her vi finder ro og tryghed, hvor vi kan slappe af og være os selv. <button class="speak-btn" data-text="Det er her vi finder ro og tryghed, hvor vi kan slappe af og være os selv." title="Afspil sætning" disabled>🔊</button></span> <span>En god bolig skal have en god beliggenhed, så man kan <input type="text" class="blank" data-answer="nyde" size="9" /> naturen og byen på samme tid. <button class="speak-btn" data-text="En god bolig skal have en god beliggenhed, så man kan nyde naturen og byen på samme tid." title="Afspil sætning" disabled>🔊</button></span> <span>Den skal også have et <input type="text" class="blank" data-answer="godt" size="9" /> lysindfald, for at det <input type="text" class="blank" data-answer="føles" size="9" /> som om solen skinner ind i huset. <button class="speak-btn" data-text="Den skal også have et godt lysindfald, for at det føles som om solen skinner ind i huset." title="Afspil sætning" disabled>🔊</button></span> <span>En bolig skal også have en god planlægning, så der er plads til alt hvad vi har brug for. <button class="speak-btn" data-text="En bolig skal også have en god planlægning, så der er plads til alt hvad vi har brug for." title="Afspil sætning" disabled>🔊</button></span> <span>Der skal være rum til at bo og hvile, men også rum til at arbejde og udforske nye ting. <button class="speak-btn" data-text="Der skal være rum til at bo og hvile, men også rum til at arbejde og udforske nye ting." title="Afspil sætning" disabled>🔊</button></span> <span>En god bolig skal også have et <input type="text" class="blank" data-answer="godt" size="9" /> klima, hvor man kan føle sig bekvem og velvilligt. <button class="speak-btn" data-text="En god bolig skal også have et godt klima, hvor man kan føle sig bekvem og velvilligt." title="Afspil sætning" disabled>🔊</button></span> <span>En anden vigtig aspekt af en god bolig er den sociale del. <button class="speak-btn" data-text="En anden vigtig aspekt af en god bolig er den sociale del." title="Afspil sætning" disabled>🔊</button></span> <span>Der skal være mulighed for at mødes med andre mennesker, omkring bordet <input type="text" class="blank" data-answer="eller" size="9" /> i haven. <button class="speak-btn" data-text="Der skal være mulighed for at mødes med andre mennesker, omkring bordet eller i haven." title="Afspil sætning" disabled>🔊</button></span> <span>En god bolig skal også have et <input type="text" class="blank" data-answer="godt" size="9" /> miljø, hvor man kan føle sig tryg og velvilligt. <button class="speak-btn" data-text="En god bolig skal også have et godt miljø, hvor man kan føle sig tryg og velvilligt." title="Afspil sætning" disabled>🔊</button></span> <span>En god bolig er ikke bare en bygning, det er en del af vores identitet og vores livsrum. <button class="speak-btn" data-text="En god bolig er ikke bare en bygning, det er en del af vores identitet og vores livsrum." title="Afspil sætning" disabled>🔊</button></span> <span>Det er her vi opbygger <input type="text" class="blank" data-answer="venskaber" size="9" /> og minde om de gode tidier. <button class="speak-btn" data-text="Det er her vi opbygger venskaber og minde om de gode tidier." title="Afspil sætning" disabled>🔊</button></span> <span>En god bolig skal have en personlig touch, hvor man kan udtrykke sig selv og gøre huset til sit eget. <button class="speak-btn" data-text="En god bolig skal have en personlig touch, hvor man kan udtrykke sig selv og gøre huset til sit eget." title="Afspil sætning" disabled>🔊</button></span> <span>En god bolig er et sted, hvor man kan føle sig hjemme, og det er noget vi alle har brug for i vores liv. <button class="speak-btn" data-text="En god bolig er et sted, hvor man kan føle sig hjemme, og det er noget vi alle har brug for i vores liv." title="Afspil sætning" disabled>🔊</button></span> <span>Det er her vi finder roen og trygheden, som vi skal have for at leve lykkeligt og <input type="text" class="blank" data-answer="godt" size="9" />. <button class="speak-btn" data-text="Det er her vi finder roen og trygheden, som vi skal have for at leve lykkeligt og godt." title="Afspil sætning" disabled>🔊</button></span></p>
+        <button onclick="checkAnswers()">Tjek svar</button>
+        <button onclick="showAnswers()">Vis ord, der blev fjernet</button>
+        <div id="answers"><strong>Ord til udfyldning:</strong> <strong>føles</strong>, <strong>godt</strong>, <strong>nyde</strong>, <strong>eller</strong>, <strong>venskaber</strong></div>
+
+        <label for="rate">Hastighed (speed): <span id="rateValue">1.0</span></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+
+        <script>
+            function checkAnswers() {
+                let inputs = document.querySelectorAll('input.blank');
+                let allCorrect = true;
+                inputs.forEach(input => {
+                    let answer = input.dataset.answer.toLowerCase();
+                    let user = input.value.trim().toLowerCase();
+                    if(user === answer) {
+                        input.classList.add('correct');
+                        input.classList.remove('incorrect');
+                    } else {
+                        input.classList.add('incorrect');
+                        input.classList.remove('correct');
+                        allCorrect = false;
+                    }
+                });
+                
+                // Активируем или блокируем кнопки прослушивания
+                document.querySelectorAll('.speak-btn').forEach(btn => {
+                    btn.disabled = !allCorrect;
+                });
+            }
+
+            function showAnswers() {
+                document.getElementById('answers').style.display = 'block';
+            }
+
+            function speak(text) {
+                if (!('speechSynthesis' in window)) {
+                    alert("Din browser understøtter ikke tale-syntese.");
+                    return;
+                }
+                const rateInput = document.getElementById('rate');
+                const rate = parseFloat(rateInput.value);
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'da-DK';
+                utterance.rate = rate;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            }
+
+            document.getElementById('rate').addEventListener('input', function() {
+                document.getElementById('rateValue').textContent = this.value;
+            });
+
+            document.querySelectorAll('.speak-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const text = button.dataset.text;
+                    speak(text);
+                });
+            });
+        </script>
+    </body>
+    </html>
+    

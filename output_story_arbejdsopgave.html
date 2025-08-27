@@ -1,0 +1,84 @@
+
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            input.blank { font-size: 1em; padding: 2px 5px; margin: 0 2px; border: 2px solid #ccc; border-radius: 4px; }
+            input.correct { border-color: green; background-color: #d4ffd4; }
+            input.incorrect { border-color: red; background-color: #ffd4d4; }
+            button { margin-top: 20px; font-size: 1em; padding: 10px 20px; margin-right: 10px; cursor: pointer; }
+            .speak-btn { font-size: 1em; padding: 2px 6px; margin-left: 5px; }
+            .speak-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+            #answers { margin-top: 15px; font-style: italic; display: none; }
+            span { display: block; margin-bottom: 10px; }
+            label { display: block; margin-top: 20px; font-weight: bold; }
+            input[type=range] { width: 200px; margin-top: 5px; }
+            #rateValue { font-weight: normal; margin-left: 10px; }
+        </style>
+    </head>
+    <body>
+        <p><span><input type="text" class="blank" data-answer="arbejdsopgaver" size="14" /> er en del af vores daglige liv. <button class="speak-btn" data-text="Arbejdsopgaver er en del af vores daglige liv." title="Afspil sætning" disabled>🔊</button></span> <span>De kan være alt fra at købe fødevarer til at betale regninger. <button class="speak-btn" data-text="De kan være alt fra at købe fødevarer til at betale regninger." title="Afspil sætning" disabled>🔊</button></span> <span>En arbejdsovgave er et opgave, der skal udføres indenfor en bestemt tid og med en bestemt budget. <button class="speak-btn" data-text="En arbejdsovgave er et opgave, der skal udføres indenfor en bestemt tid og med en bestemt budget." title="Afspil sætning" disabled>🔊</button></span> <span>Arbejdsopgaverne kan være meget forskellige, men de har én ting gemeinskab: De kræver <input type="text" class="blank" data-answer="organisation" size="14" /> og planlægning for at blive løst. <button class="speak-btn" data-text="Arbejdsopgaverne kan være meget forskellige, men de har én ting gemeinskab: De kræver organisation og planlægning for at blive løst." title="Afspil sætning" disabled>🔊</button></span> <span>For at udføre en arbejdsovgave på en effektiv måde skal man <input type="text" class="blank" data-answer="først" size="14" /> og fremmest have et klart formål. <button class="speak-btn" data-text="For at udføre en arbejdsovgave på en effektiv måde skal man først og fremmest have et klart formål." title="Afspil sætning" disabled>🔊</button></span> <span>Det er vigtigt, at man har en klar idé om, hvad der skal opnås med <input type="text" class="blank" data-answer="arbejdsopgaven" size="14" />. <button class="speak-btn" data-text="Det er vigtigt, at man har en klar idé om, hvad der skal opnås med arbejdsopgaven." title="Afspil sætning" disabled>🔊</button></span> <span>Derefter kan man planlægge sin tid og budget i forhold til det formål. <button class="speak-btn" data-text="Derefter kan man planlægge sin tid og budget i forhold til det formål." title="Afspil sætning" disabled>🔊</button></span> <span>Med en god planning kan man <input type="text" class="blank" data-answer="sikre" size="14" />, at alle delstrømme er dækket og at <input type="text" class="blank" data-answer="arbejdsopgaven" size="14" /> bliver løst på en effektiv måde. <button class="speak-btn" data-text="Med en god planning kan man sikre, at alle delstrømme er dækket og at arbejdsopgaven bliver løst på en effektiv måde." title="Afspil sætning" disabled>🔊</button></span> <span>Arbejdsopgaverne kan være meget forskellige, men de har én ting gemeinskab: De kræver <input type="text" class="blank" data-answer="organisation" size="14" /> og planlægning for at blive løst. <button class="speak-btn" data-text="Arbejdsopgaverne kan være meget forskellige, men de har én ting gemeinskab: De kræver organisation og planlægning for at blive løst." title="Afspil sætning" disabled>🔊</button></span> <span>Derfor er det vigtigt at have et klart formål og en god planning, hvis man skal udføre <input type="text" class="blank" data-answer="arbejdsopgaver" size="14" /> på en effektiv måde. <button class="speak-btn" data-text="Derfor er det vigtigt at have et klart formål og en god planning, hvis man skal udføre arbejdsopgaver på en effektiv måde." title="Afspil sætning" disabled>🔊</button></span></p>
+        <button onclick="checkAnswers()">Tjek svar</button>
+        <button onclick="showAnswers()">Vis ord, der blev fjernet</button>
+        <div id="answers"><strong>Ord til udfyldning:</strong> <strong>organisation</strong>, <strong>arbejdsopgaver</strong>, <strong>først</strong>, <strong>arbejdsopgaven</strong>, <strong>sikre</strong></div>
+
+        <label for="rate">Hastighed (speed): <span id="rateValue">1.0</span></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+
+        <script>
+            function checkAnswers() {
+                let inputs = document.querySelectorAll('input.blank');
+                let allCorrect = true;
+                inputs.forEach(input => {
+                    let answer = input.dataset.answer.toLowerCase();
+                    let user = input.value.trim().toLowerCase();
+                    if(user === answer) {
+                        input.classList.add('correct');
+                        input.classList.remove('incorrect');
+                    } else {
+                        input.classList.add('incorrect');
+                        input.classList.remove('correct');
+                        allCorrect = false;
+                    }
+                });
+                
+                // Активируем или блокируем кнопки прослушивания
+                document.querySelectorAll('.speak-btn').forEach(btn => {
+                    btn.disabled = !allCorrect;
+                });
+            }
+
+            function showAnswers() {
+                document.getElementById('answers').style.display = 'block';
+            }
+
+            function speak(text) {
+                if (!('speechSynthesis' in window)) {
+                    alert("Din browser understøtter ikke tale-syntese.");
+                    return;
+                }
+                const rateInput = document.getElementById('rate');
+                const rate = parseFloat(rateInput.value);
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'da-DK';
+                utterance.rate = rate;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            }
+
+            document.getElementById('rate').addEventListener('input', function() {
+                document.getElementById('rateValue').textContent = this.value;
+            });
+
+            document.querySelectorAll('.speak-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const text = button.dataset.text;
+                    speak(text);
+                });
+            });
+        </script>
+    </body>
+    </html>
+    

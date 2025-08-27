@@ -1,0 +1,84 @@
+
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            input.blank { font-size: 1em; padding: 2px 5px; margin: 0 2px; border: 2px solid #ccc; border-radius: 4px; }
+            input.correct { border-color: green; background-color: #d4ffd4; }
+            input.incorrect { border-color: red; background-color: #ffd4d4; }
+            button { margin-top: 20px; font-size: 1em; padding: 10px 20px; margin-right: 10px; cursor: pointer; }
+            .speak-btn { font-size: 1em; padding: 2px 6px; margin-left: 5px; }
+            .speak-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+            #answers { margin-top: 15px; font-style: italic; display: none; }
+            span { display: block; margin-bottom: 10px; }
+            label { display: block; margin-top: 20px; font-weight: bold; }
+            input[type=range] { width: 200px; margin-top: 5px; }
+            #rateValue { font-weight: normal; margin-left: 10px; }
+        </style>
+    </head>
+    <body>
+        <p><span><input type="text" class="blank" data-answer="klage" size="8" /> er et juridisk begreb, der betyder en skriftlig anke til en myndighed over en beslutning eller handling, som man mener er fejlslået eller ulovlig. <button class="speak-btn" data-text="Klage er et juridisk begreb, der betyder en skriftlig anke til en myndighed over en beslutning eller handling, som man mener er fejlslået eller ulovlig." title="Afspil sætning" disabled>🔊</button></span> <span>Klagen kan rettes mod en statlig institution, en kommunal myndighed eller en privat person. <button class="speak-btn" data-text="Klagen kan rettes mod en statlig institution, en kommunal myndighed eller en privat person." title="Afspil sætning" disabled>🔊</button></span> <span>Der findes flere typer klager: Enkelteklage, hvor der ankes over en bestemt beslutning, og samlet <input type="text" class="blank" data-answer="klage" size="8" />, hvor der ankes over flere beslutninger. <button class="speak-btn" data-text="Der findes flere typer klager: Enkelteklage, hvor der ankes over en bestemt beslutning, og samlet klage, hvor der ankes over flere beslutninger." title="Afspil sætning" disabled>🔊</button></span> <span>Derudover kan det være muligt at indgive en skriftlig erklæring om sin situation til myndigheden. <button class="speak-btn" data-text="Derudover kan det være muligt at indgive en skriftlig erklæring om sin situation til myndigheden." title="Afspil sætning" disabled>🔊</button></span> <span>Det er vigtigt at kende til de retlige rammer for klagen, da dette kan påvirke konsekvenserne af ankeskridtet. <button class="speak-btn" data-text="Det er vigtigt at kende til de retlige rammer for klagen, da dette kan påvirke konsekvenserne af ankeskridtet." title="Afspil sætning" disabled>🔊</button></span> <span>Det er også vigtigt at have et godt grundlag for sin <input type="text" class="blank" data-answer="klage" size="8" /> og at dokumentere <input type="text" class="blank" data-answer="sine" size="8" /> påstande med <input type="text" class="blank" data-answer="beviser" size="8" />. <button class="speak-btn" data-text="Det er også vigtigt at have et godt grundlag for sin klage og at dokumentere sine påstande med beviser." title="Afspil sætning" disabled>🔊</button></span> <span>I Danmark kan man indgive en <input type="text" class="blank" data-answer="klage" size="8" /> til flere myndigheder, herunder Folketinget, Rigsadvokaten og kommunerne. <button class="speak-btn" data-text="I Danmark kan man indgive en klage til flere myndigheder, herunder Folketinget, Rigsadvokaten og kommunerne." title="Afspil sætning" disabled>🔊</button></span> <span>Der findes desuden specialiserede institutioner som Færdselsstyrelsen og Skattevæsenet, der har egen <input type="text" class="blank" data-answer="afdeling" size="8" /> for at behandle klager. <button class="speak-btn" data-text="Der findes desuden specialiserede institutioner som Færdselsstyrelsen og Skattevæsenet, der har egen afdeling for at behandle klager." title="Afspil sætning" disabled>🔊</button></span> <span>I alt er det vigtigt at have en god forståelse af retssystemets funktionering og de muligheder, man har til at anke over beslutninger eller handlinger. <button class="speak-btn" data-text="I alt er det vigtigt at have en god forståelse af retssystemets funktionering og de muligheder, man har til at anke over beslutninger eller handlinger." title="Afspil sætning" disabled>🔊</button></span> <span>Dette kan hjælpe med at <input type="text" class="blank" data-answer="sikre" size="8" />, at retten bliver opfyldt og at myndighedernes beslutninger er lovlige. <button class="speak-btn" data-text="Dette kan hjælpe med at sikre, at retten bliver opfyldt og at myndighedernes beslutninger er lovlige." title="Afspil sætning" disabled>🔊</button></span></p>
+        <button onclick="checkAnswers()">Tjek svar</button>
+        <button onclick="showAnswers()">Vis ord, der blev fjernet</button>
+        <div id="answers"><strong>Ord til udfyldning:</strong> <strong>klage</strong>, <strong>sikre</strong>, <strong>beviser</strong>, <strong>sine</strong>, <strong>afdeling</strong></div>
+
+        <label for="rate">Hastighed (speed): <span id="rateValue">1.0</span></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+
+        <script>
+            function checkAnswers() {
+                let inputs = document.querySelectorAll('input.blank');
+                let allCorrect = true;
+                inputs.forEach(input => {
+                    let answer = input.dataset.answer.toLowerCase();
+                    let user = input.value.trim().toLowerCase();
+                    if(user === answer) {
+                        input.classList.add('correct');
+                        input.classList.remove('incorrect');
+                    } else {
+                        input.classList.add('incorrect');
+                        input.classList.remove('correct');
+                        allCorrect = false;
+                    }
+                });
+                
+                // Активируем или блокируем кнопки прослушивания
+                document.querySelectorAll('.speak-btn').forEach(btn => {
+                    btn.disabled = !allCorrect;
+                });
+            }
+
+            function showAnswers() {
+                document.getElementById('answers').style.display = 'block';
+            }
+
+            function speak(text) {
+                if (!('speechSynthesis' in window)) {
+                    alert("Din browser understøtter ikke tale-syntese.");
+                    return;
+                }
+                const rateInput = document.getElementById('rate');
+                const rate = parseFloat(rateInput.value);
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'da-DK';
+                utterance.rate = rate;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            }
+
+            document.getElementById('rate').addEventListener('input', function() {
+                document.getElementById('rateValue').textContent = this.value;
+            });
+
+            document.querySelectorAll('.speak-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const text = button.dataset.text;
+                    speak(text);
+                });
+            });
+        </script>
+    </body>
+    </html>
+    

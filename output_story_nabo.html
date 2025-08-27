@@ -1,0 +1,84 @@
+
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            input.blank { font-size: 1em; padding: 2px 5px; margin: 0 2px; border: 2px solid #ccc; border-radius: 4px; }
+            input.correct { border-color: green; background-color: #d4ffd4; }
+            input.incorrect { border-color: red; background-color: #ffd4d4; }
+            button { margin-top: 20px; font-size: 1em; padding: 10px 20px; margin-right: 10px; cursor: pointer; }
+            .speak-btn { font-size: 1em; padding: 2px 6px; margin-left: 5px; }
+            .speak-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+            #answers { margin-top: 15px; font-style: italic; display: none; }
+            span { display: block; margin-bottom: 10px; }
+            label { display: block; margin-top: 20px; font-weight: bold; }
+            input[type=range] { width: 200px; margin-top: 5px; }
+            #rateValue { font-weight: normal; margin-left: 10px; }
+        </style>
+    </head>
+    <body>
+        <p><span>Historien om 'Naboen' er en lang og fascinerende, der <input type="text" class="blank" data-answer="spænder" size="8" /> over flere århundreder og involverer mange forskellige personer og begivenheder. <button class="speak-btn" data-text="Historien om 'Naboen' er en lang og fascinerende, der spænder over flere århundreder og involverer mange forskellige personer og begivenheder." title="Afspil sætning" disabled>🔊</button></span> <span>I det 16. <button class="speak-btn" data-text="I det 16." title="Afspil sætning" disabled>🔊</button></span> <span>århundredes Danmark var naboen et lille landsbyområde ved navn <input type="text" class="blank" data-answer="nørhaven" size="8" />, beliggende på en strategisk placering mellem København og Frederiksberg. <button class="speak-btn" data-text="århundredes Danmark var naboen et lille landsbyområde ved navn Nørhaven, beliggende på en strategisk placering mellem København og Frederiksberg." title="Afspil sætning" disabled>🔊</button></span> <span>Byen havde været grundlagt af kong Christian III i 1536 som en del af hans planer om at skabe en ny by langs den nordlige side af Istedgade. <button class="speak-btn" data-text="Byen havde været grundlagt af kong Christian III i 1536 som en del af hans planer om at skabe en ny by langs den nordlige side af Istedgade." title="Afspil sætning" disabled>🔊</button></span> <span>I begyndelsen var <input type="text" class="blank" data-answer="nørhaven" size="8" /> et lille, landbrugsorienteret samfund med få indbyggere. <button class="speak-btn" data-text="I begyndelsen var Nørhaven et lille, landbrugsorienteret samfund med få indbyggere." title="Afspil sætning" disabled>🔊</button></span> <span>Men under Frederik II's regeringstid i 1550'erne voksede befolkningen og økonomien hurtigt, da byen blev <input type="text" class="blank" data-answer="centrum" size="8" /> for handel og produktion af tekstiler. <button class="speak-btn" data-text="Men under Frederik II's regeringstid i 1550'erne voksede befolkningen og økonomien hurtigt, da byen blev centrum for handel og produktion af tekstiler." title="Afspil sætning" disabled>🔊</button></span> <span>I midten af det 17. <button class="speak-btn" data-text="I midten af det 17." title="Afspil sætning" disabled>🔊</button></span> <span>århundredi var <input type="text" class="blank" data-answer="nørhaven" size="8" /> en storby med over 10.000 indbyggere og et stort antal virksomheder. <button class="speak-btn" data-text="århundredi var Nørhaven en storby med over 10.000 indbyggere og et stort antal virksomheder." title="Afspil sætning" disabled>🔊</button></span> <span>Byens økonomiske udvikling fortsatte, da den blev <input type="text" class="blank" data-answer="centrum" size="8" /> for produktionen af tobak og <input type="text" class="blank" data-answer="andre" size="8" /> råvarer. <button class="speak-btn" data-text="Byens økonomiske udvikling fortsatte, da den blev centrum for produktionen af tobak og andre råvarer." title="Afspil sætning" disabled>🔊</button></span> <span>Men i begyndelsen af det 18. <button class="speak-btn" data-text="Men i begyndelsen af det 18." title="Afspil sætning" disabled>🔊</button></span> <span>århundredi var <input type="text" class="blank" data-answer="nørhaven" size="8" /> ramt af en alvorlig krise, der skyldtes en kombination af økonomiske problemer og naturkatastrofer. <button class="speak-btn" data-text="århundredi var Nørhaven ramt af en alvorlig krise, der skyldtes en kombination af økonomiske problemer og naturkatastrofer." title="Afspil sætning" disabled>🔊</button></span> <span>Byens befolkning sank til under 5.000 indbyggere, og mange virksomheder måtte lukke. <button class="speak-btn" data-text="Byens befolkning sank til under 5.000 indbyggere, og mange virksomheder måtte lukke." title="Afspil sætning" disabled>🔊</button></span> <span>I slutningen af det 18. <button class="speak-btn" data-text="I slutningen af det 18." title="Afspil sætning" disabled>🔊</button></span> <span>århundredi var <input type="text" class="blank" data-answer="nørhaven" size="8" /> <input type="text" class="blank" data-answer="igen" size="8" /> i gang med at vokse, da byen blev <input type="text" class="blank" data-answer="centrum" size="8" /> for produktionen af fødevarer og <input type="text" class="blank" data-answer="andre" size="8" /> dagligstoffer. <button class="speak-btn" data-text="århundredi var Nørhaven igen i gang med at vokse, da byen blev centrum for produktionen af fødevarer og andre dagligstoffer." title="Afspil sætning" disabled>🔊</button></span> <span>Byens økonomiske udvikling fortsatte under Frederik VI's regeringstid i begyndelsen af det 19. <button class="speak-btn" data-text="Byens økonomiske udvikling fortsatte under Frederik VI's regeringstid i begyndelsen af det 19." title="Afspil sætning" disabled>🔊</button></span> <span>århundredi. <button class="speak-btn" data-text="århundredi." title="Afspil sætning" disabled>🔊</button></span> <span>I midten af det 20. <button class="speak-btn" data-text="I midten af det 20." title="Afspil sætning" disabled>🔊</button></span> <span>århundrede var <input type="text" class="blank" data-answer="nørhaven" size="8" /> en storby med over 50.000 indbyggere og et stort antal virksomheder. <button class="speak-btn" data-text="århundrede var Nørhaven en storby med over 50.000 indbyggere og et stort antal virksomheder." title="Afspil sætning" disabled>🔊</button></span> <span>Byens økonomiske udvikling fortsatte, da den blev <input type="text" class="blank" data-answer="centrum" size="8" /> for produktionen af teknologi og <input type="text" class="blank" data-answer="andre" size="8" /> moderne produkter. <button class="speak-btn" data-text="Byens økonomiske udvikling fortsatte, da den blev centrum for produktionen af teknologi og andre moderne produkter." title="Afspil sætning" disabled>🔊</button></span> <span>I dag er <input type="text" class="blank" data-answer="nørhaven" size="8" /> en del af Københavns byområde og har over 100.000 indbyggere. <button class="speak-btn" data-text="I dag er Nørhaven en del af Københavns byområde og har over 100.000 indbyggere." title="Afspil sætning" disabled>🔊</button></span> <span>Byens historie er et levende eksempel på, hvordan en lille landsby kan vokse til at blive en storby med en række forskellige funktioner og aktiviteter. <button class="speak-btn" data-text="Byens historie er et levende eksempel på, hvordan en lille landsby kan vokse til at blive en storby med en række forskellige funktioner og aktiviteter." title="Afspil sætning" disabled>🔊</button></span> <span>Historien om 'Naboen' er en fascinerende beretning om udviklingen af byen <input type="text" class="blank" data-answer="nørhaven" size="8" /> fra et lille landbrugsorienteret samfund i det 16. <button class="speak-btn" data-text="Historien om 'Naboen' er en fascinerende beretning om udviklingen af byen Nørhaven fra et lille landbrugsorienteret samfund i det 16." title="Afspil sætning" disabled>🔊</button></span> <span>århundredi til den store by, der den er i dag. <button class="speak-btn" data-text="århundredi til den store by, der den er i dag." title="Afspil sætning" disabled>🔊</button></span> <span>Den er fuld af begivenheder og personer, som har bidragt til byens økonomiske udvikling og vækst over de mange år, der er gået. <button class="speak-btn" data-text="Den er fuld af begivenheder og personer, som har bidragt til byens økonomiske udvikling og vækst over de mange år, der er gået." title="Afspil sætning" disabled>🔊</button></span></p>
+        <button onclick="checkAnswers()">Tjek svar</button>
+        <button onclick="showAnswers()">Vis ord, der blev fjernet</button>
+        <div id="answers"><strong>Ord til udfyldning:</strong> <strong>centrum</strong>, <strong>igen</strong>, <strong>andre</strong>, <strong>nørhaven</strong>, <strong>spænder</strong></div>
+
+        <label for="rate">Hastighed (speed): <span id="rateValue">1.0</span></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+
+        <script>
+            function checkAnswers() {
+                let inputs = document.querySelectorAll('input.blank');
+                let allCorrect = true;
+                inputs.forEach(input => {
+                    let answer = input.dataset.answer.toLowerCase();
+                    let user = input.value.trim().toLowerCase();
+                    if(user === answer) {
+                        input.classList.add('correct');
+                        input.classList.remove('incorrect');
+                    } else {
+                        input.classList.add('incorrect');
+                        input.classList.remove('correct');
+                        allCorrect = false;
+                    }
+                });
+                
+                // Активируем или блокируем кнопки прослушивания
+                document.querySelectorAll('.speak-btn').forEach(btn => {
+                    btn.disabled = !allCorrect;
+                });
+            }
+
+            function showAnswers() {
+                document.getElementById('answers').style.display = 'block';
+            }
+
+            function speak(text) {
+                if (!('speechSynthesis' in window)) {
+                    alert("Din browser understøtter ikke tale-syntese.");
+                    return;
+                }
+                const rateInput = document.getElementById('rate');
+                const rate = parseFloat(rateInput.value);
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'da-DK';
+                utterance.rate = rate;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            }
+
+            document.getElementById('rate').addEventListener('input', function() {
+                document.getElementById('rateValue').textContent = this.value;
+            });
+
+            document.querySelectorAll('.speak-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const text = button.dataset.text;
+                    speak(text);
+                });
+            });
+        </script>
+    </body>
+    </html>
+    

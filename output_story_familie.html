@@ -1,0 +1,84 @@
+
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            input.blank { font-size: 1em; padding: 2px 5px; margin: 0 2px; border: 2px solid #ccc; border-radius: 4px; }
+            input.correct { border-color: green; background-color: #d4ffd4; }
+            input.incorrect { border-color: red; background-color: #ffd4d4; }
+            button { margin-top: 20px; font-size: 1em; padding: 10px 20px; margin-right: 10px; cursor: pointer; }
+            .speak-btn { font-size: 1em; padding: 2px 6px; margin-left: 5px; }
+            .speak-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+            #answers { margin-top: 15px; font-style: italic; display: none; }
+            span { display: block; margin-bottom: 10px; }
+            label { display: block; margin-top: 20px; font-weight: bold; }
+            input[type=range] { width: 200px; margin-top: 5px; }
+            #rateValue { font-weight: normal; margin-left: 10px; }
+        </style>
+    </head>
+    <body>
+        <p><span>Familien er et af de vigtigste elementer i vores liv. <button class="speak-btn" data-text="Familien er et af de vigtigste elementer i vores liv." title="Afspil sætning" disabled>🔊</button></span> <span>Den består typisk af forældre og børn, men kan også omfatte andre slægtninge som fætre, kusiner eller <input type="text" class="blank" data-answer="tante" size="7" />. <button class="speak-btn" data-text="Den består typisk af forældre og børn, men kan også omfatte andre slægtninge som fætre, kusiner eller tante." title="Afspil sætning" disabled>🔊</button></span> <span>En familie kan være stor eller lille, alt efter hvor mange personer der er involveret. <button class="speak-btn" data-text="En familie kan være stor eller lille, alt efter hvor mange personer der er involveret." title="Afspil sætning" disabled>🔊</button></span> <span>Familien har en unik rolle i vores liv, da den giver os følelsen af tilhørighed og tryghed. <button class="speak-btn" data-text="Familien har en unik rolle i vores liv, da den giver os følelsen af tilhørighed og tryghed." title="Afspil sætning" disabled>🔊</button></span> <span>Den er også et sted hvor vi kan dele oplevelser med andre, hvilket skaber nære relationer mellem familie-medlemmerne. <button class="speak-btn" data-text="Den er også et sted hvor vi kan dele oplevelser med andre, hvilket skaber nære relationer mellem familie-medlemmerne." title="Afspil sætning" disabled>🔊</button></span> <span>Familien har en stor indflydelse på vores personlighed og udvikling. <button class="speak-btn" data-text="Familien har en stor indflydelse på vores personlighed og udvikling." title="Afspil sætning" disabled>🔊</button></span> <span>Forældrene lægger <input type="text" class="blank" data-answer="grunden" size="7" /> til vores <input type="text" class="blank" data-answer="opvækst" size="7" /> og uddannelse, mens børnene kan lære af deres forældre og andre voksne i familien. <button class="speak-btn" data-text="Forældrene lægger grunden til vores opvækst og uddannelse, mens børnene kan lære af deres forældre og andre voksne i familien." title="Afspil sætning" disabled>🔊</button></span> <span>I dag er det <input type="text" class="blank" data-answer="ikke" size="7" /> altid nemt at skabe en stabil og harmonisk familie, men det er vigtigt at arbejde på det. <button class="speak-btn" data-text="I dag er det ikke altid nemt at skabe en stabil og harmonisk familie, men det er vigtigt at arbejde på det." title="Afspil sætning" disabled>🔊</button></span> <span>Familien skal være et sted hvor vi føler os trygge og elskede, og hvor vi kan udvikle os <input type="text" class="blank" data-answer="selv" size="7" /> til bedre mennesker. <button class="speak-btn" data-text="Familien skal være et sted hvor vi føler os trygge og elskede, og hvor vi kan udvikle os selv til bedre mennesker." title="Afspil sætning" disabled>🔊</button></span> <span>Derfor er det så vigtigt at respektere og elske hinanden i familien. <button class="speak-btn" data-text="Derfor er det så vigtigt at respektere og elske hinanden i familien." title="Afspil sætning" disabled>🔊</button></span> <span>Vi må også huske på, at en familie <input type="text" class="blank" data-answer="ikke" size="7" /> altid er perfekt, men den kan stadig være et sted hvor vi føler os hjemme og trygge. <button class="speak-btn" data-text="Vi må også huske på, at en familie ikke altid er perfekt, men den kan stadig være et sted hvor vi føler os hjemme og trygge." title="Afspil sætning" disabled>🔊</button></span> <span>Familien er et vigtigt element i vores liv, der består af forældre og børn, men kan også omfatte andre slægtninge. <button class="speak-btn" data-text="Familien er et vigtigt element i vores liv, der består af forældre og børn, men kan også omfatte andre slægtninge." title="Afspil sætning" disabled>🔊</button></span> <span>En familie kan være stor eller lille alt efter hvor mange personer der er involveret. <button class="speak-btn" data-text="En familie kan være stor eller lille alt efter hvor mange personer der er involveret." title="Afspil sætning" disabled>🔊</button></span> <span>Denne rolle har en unik indflydelse på vores følelser og udvikling. <button class="speak-btn" data-text="Denne rolle har en unik indflydelse på vores følelser og udvikling." title="Afspil sætning" disabled>🔊</button></span> <span>Forældrene lægger <input type="text" class="blank" data-answer="grunden" size="7" /> til vores <input type="text" class="blank" data-answer="opvækst" size="7" />, mens børnene kan lære af dem og andre voksne i familien. <button class="speak-btn" data-text="Forældrene lægger grunden til vores opvækst, mens børnene kan lære af dem og andre voksne i familien." title="Afspil sætning" disabled>🔊</button></span> <span>I dag er det vigtigt at arbejde på at skabe en stabil og harmonisk familie, hvor vi føler os trygge og elskede. <button class="speak-btn" data-text="I dag er det vigtigt at arbejde på at skabe en stabil og harmonisk familie, hvor vi føler os trygge og elskede." title="Afspil sætning" disabled>🔊</button></span> <span>Det kræver respekt og kærlighed til hinanden, men den kan stadig være et sted hvor vi føler os hjemme og trygge. <button class="speak-btn" data-text="Det kræver respekt og kærlighed til hinanden, men den kan stadig være et sted hvor vi føler os hjemme og trygge." title="Afspil sætning" disabled>🔊</button></span> <span>Familien er derfor så vigtigt for vores personlighed og udvikling. <button class="speak-btn" data-text="Familien er derfor så vigtigt for vores personlighed og udvikling." title="Afspil sætning" disabled>🔊</button></span> <span>Den giver os en følelse af tilhørighed og tryghed, som ingen anden institution kan give os. <button class="speak-btn" data-text="Den giver os en følelse af tilhørighed og tryghed, som ingen anden institution kan give os." title="Afspil sætning" disabled>🔊</button></span> <span>Familien er et af de vigtigste elementer i vores liv. <button class="speak-btn" data-text="Familien er et af de vigtigste elementer i vores liv." title="Afspil sætning" disabled>🔊</button></span> <span>Den består typisk af forældre og børn, men kan også omfatte andre slægtninge som fætre, kusiner eller <input type="text" class="blank" data-answer="tante" size="7" />. <button class="speak-btn" data-text="Den består typisk af forældre og børn, men kan også omfatte andre slægtninge som fætre, kusiner eller tante." title="Afspil sætning" disabled>🔊</button></span> <span>En familie har en unik rolle i vores liv, da den giver os følelsen af tilhørighed og tryghed. <button class="speak-btn" data-text="En familie har en unik rolle i vores liv, da den giver os følelsen af tilhørighed og tryghed." title="Afspil sætning" disabled>🔊</button></span> <span>Den er et sted hvor vi kan dele oplevelser med andre, hvilket skaber nære relationer mellem familie-medlemmerne. <button class="speak-btn" data-text="Den er et sted hvor vi kan dele oplevelser med andre, hvilket skaber nære relationer mellem familie-medlemmerne." title="Afspil sætning" disabled>🔊</button></span> <span>I dag er det vigtigt at respektere og elske hinanden i familien. <button class="speak-btn" data-text="I dag er det vigtigt at respektere og elske hinanden i familien." title="Afspil sætning" disabled>🔊</button></span> <span>Vi må også huske på, at en familie <input type="text" class="blank" data-answer="ikke" size="7" /> altid er perfekt, men den kan stadig være et sted hvor vi føler os hjemme og trygge. <button class="speak-btn" data-text="Vi må også huske på, at en familie ikke altid er perfekt, men den kan stadig være et sted hvor vi føler os hjemme og trygge." title="Afspil sætning" disabled>🔊</button></span> <span>Familien er et vigtigt element i vores liv, der består af forældre og børn, men kan også omfatte andre slægtninge som fætre, kusiner eller <input type="text" class="blank" data-answer="tante" size="7" />. <button class="speak-btn" data-text="Familien er et vigtigt element i vores liv, der består af forældre og børn, men kan også omfatte andre slægtninge som fætre, kusiner eller tante." title="Afspil sætning" disabled>🔊</button></span></p>
+        <button onclick="checkAnswers()">Tjek svar</button>
+        <button onclick="showAnswers()">Vis ord, der blev fjernet</button>
+        <div id="answers"><strong>Ord til udfyldning:</strong> <strong>grunden</strong>, <strong>opvækst</strong>, <strong>ikke</strong>, <strong>tante</strong>, <strong>selv</strong></div>
+
+        <label for="rate">Hastighed (speed): <span id="rateValue">1.0</span></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+
+        <script>
+            function checkAnswers() {
+                let inputs = document.querySelectorAll('input.blank');
+                let allCorrect = true;
+                inputs.forEach(input => {
+                    let answer = input.dataset.answer.toLowerCase();
+                    let user = input.value.trim().toLowerCase();
+                    if(user === answer) {
+                        input.classList.add('correct');
+                        input.classList.remove('incorrect');
+                    } else {
+                        input.classList.add('incorrect');
+                        input.classList.remove('correct');
+                        allCorrect = false;
+                    }
+                });
+                
+                // Активируем или блокируем кнопки прослушивания
+                document.querySelectorAll('.speak-btn').forEach(btn => {
+                    btn.disabled = !allCorrect;
+                });
+            }
+
+            function showAnswers() {
+                document.getElementById('answers').style.display = 'block';
+            }
+
+            function speak(text) {
+                if (!('speechSynthesis' in window)) {
+                    alert("Din browser understøtter ikke tale-syntese.");
+                    return;
+                }
+                const rateInput = document.getElementById('rate');
+                const rate = parseFloat(rateInput.value);
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'da-DK';
+                utterance.rate = rate;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            }
+
+            document.getElementById('rate').addEventListener('input', function() {
+                document.getElementById('rateValue').textContent = this.value;
+            });
+
+            document.querySelectorAll('.speak-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const text = button.dataset.text;
+                    speak(text);
+                });
+            });
+        </script>
+    </body>
+    </html>
+    

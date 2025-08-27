@@ -1,0 +1,88 @@
+
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            input.blank { font-size: 1em; padding: 2px 5px; margin: 0 2px; border: 2px solid #ccc; border-radius: 4px; }
+            input.correct { border-color: green; background-color: #d4ffd4; }
+            input.incorrect { border-color: red; background-color: #ffd4d4; }
+            button { margin-top: 20px; font-size: 1em; padding: 10px 20px; margin-right: 10px; cursor: pointer; }
+            .speak-btn { font-size: 1em; padding: 2px 6px; margin-left: 5px; }
+            .speak-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+            #answers { margin-top: 15px; font-style: italic; display: none; }
+            span { display: block; margin-bottom: 10px; }
+            label { display: block; margin-top: 20px; font-weight: bold; }
+            input[type=range] { width: 200px; margin-top: 5px; }
+            #rateValue { font-weight: normal; margin-left: 10px; }
+        </style>
+    </head>
+    <body>
+        <p><span>Bekendtskab - en lang historie
+I Danmark har begrebet 'bekendtskab' haft en stor betydning gennem tiden. <button class="speak-btn" data-text="Bekendtskab - en lang historie
+I Danmark har begrebet 'bekendtskab' haft en stor betydning gennem tiden." title="Afspil sætning" disabled>🔊</button></span> <span>I middelalderen var det et <input type="text" class="blank" data-answer="vigtigt" size="7" /> koncept for adelen, hvor bekendtskaber mellem fyrster og adelige familier kunne sikre alliancer og ægteskabsforbindelser. <button class="speak-btn" data-text="I middelalderen var det et vigtigt koncept for adelen, hvor bekendtskaber mellem fyrster og adelige familier kunne sikre alliancer og ægteskabsforbindelser." title="Afspil sætning" disabled>🔊</button></span> <span>I 16.-1700-tallet blev begrebet 'bekendtskab' mere <input type="text" class="blank" data-answer="alment" size="7" /> i befolkningen. <button class="speak-btn" data-text="I 16.-1700-tallet blev begrebet 'bekendtskab' mere alment i befolkningen." title="Afspil sætning" disabled>🔊</button></span> <span>Det var en måde at opbygge sociale forbindelser på, hvor man delte erfaringer, tanker og følelser med <input type="text" class="blank" data-answer="andre" size="7" /> mennesker. <button class="speak-btn" data-text="Det var en måde at opbygge sociale forbindelser på, hvor man delte erfaringer, tanker og følelser med andre mennesker." title="Afspil sætning" disabled>🔊</button></span> <span>Bekendtskaberne kunne <input type="text" class="blank" data-answer="være" size="7" /> mellem personer fra samme socialklasse <input type="text" class="blank" data-answer="eller" size="7" /> mellem personer fra forskellige sociale lag. <button class="speak-btn" data-text="Bekendtskaberne kunne være mellem personer fra samme socialklasse eller mellem personer fra forskellige sociale lag." title="Afspil sætning" disabled>🔊</button></span> <span>I 1800-tallet blev 'bekendtskab' en vigtig del af den danske kultur. <button class="speak-btn" data-text="I 1800-tallet blev 'bekendtskab' en vigtig del af den danske kultur." title="Afspil sætning" disabled>🔊</button></span> <span>Det var en måde at opbygge et nyt samfund på, hvor man skabte nye forbindelser og relationer mellem personer fra forskellige sociale lag. <button class="speak-btn" data-text="Det var en måde at opbygge et nyt samfund på, hvor man skabte nye forbindelser og relationer mellem personer fra forskellige sociale lag." title="Afspil sætning" disabled>🔊</button></span> <span>I 1900-tallet blev 'bekendtskab' mere formaliseret i Danmark. <button class="speak-btn" data-text="I 1900-tallet blev 'bekendtskab' mere formaliseret i Danmark." title="Afspil sætning" disabled>🔊</button></span> <span>Man begyndte at bruge ordet om professionelle kontakter og netværker, hvor man udvekslede informationer og erfaringer med <input type="text" class="blank" data-answer="andre" size="7" /> mennesker inden for samme fagområde. <button class="speak-btn" data-text="Man begyndte at bruge ordet om professionelle kontakter og netværker, hvor man udvekslede informationer og erfaringer med andre mennesker inden for samme fagområde." title="Afspil sætning" disabled>🔊</button></span> <span>I dag er 'bekendtskab' en vigtig del af den danske kultur. <button class="speak-btn" data-text="I dag er 'bekendtskab' en vigtig del af den danske kultur." title="Afspil sætning" disabled>🔊</button></span> <span>Det er en måde at opbygge sociale forbindelser på, hvor man deler erfaringer, tanker og følelser med <input type="text" class="blank" data-answer="andre" size="7" /> mennesker. <button class="speak-btn" data-text="Det er en måde at opbygge sociale forbindelser på, hvor man deler erfaringer, tanker og følelser med andre mennesker." title="Afspil sætning" disabled>🔊</button></span> <span>Bekendtskaberne kan <input type="text" class="blank" data-answer="være" size="7" /> mellem personer fra samme socialklasse <input type="text" class="blank" data-answer="eller" size="7" /> mellem personer fra forskellige sociale lag. <button class="speak-btn" data-text="Bekendtskaberne kan være mellem personer fra samme socialklasse eller mellem personer fra forskellige sociale lag." title="Afspil sætning" disabled>🔊</button></span> <span>Gennem tiden har 'bekendtskab' haft en stor betydning for Danmark. <button class="speak-btn" data-text="Gennem tiden har 'bekendtskab' haft en stor betydning for Danmark." title="Afspil sætning" disabled>🔊</button></span> <span>Det er en måde at opbygge sociale forbindelser på, hvor man deler erfaringer, tanker og følelser med <input type="text" class="blank" data-answer="andre" size="7" /> mennesker. <button class="speak-btn" data-text="Det er en måde at opbygge sociale forbindelser på, hvor man deler erfaringer, tanker og følelser med andre mennesker." title="Afspil sætning" disabled>🔊</button></span> <span>Bekendtskaberne kan <input type="text" class="blank" data-answer="være" size="7" /> mellem personer fra samme socialklasse <input type="text" class="blank" data-answer="eller" size="7" /> mellem personer fra forskellige sociale lag. <button class="speak-btn" data-text="Bekendtskaberne kan være mellem personer fra samme socialklasse eller mellem personer fra forskellige sociale lag." title="Afspil sætning" disabled>🔊</button></span> <span>Afslutning
+I Danmark har begrebet 'bekendtskab' haft en stor betydning gennem tiden. <button class="speak-btn" data-text="Afslutning
+I Danmark har begrebet 'bekendtskab' haft en stor betydning gennem tiden." title="Afspil sætning" disabled>🔊</button></span> <span>Det er en måde at opbygge sociale forbindelser på, hvor man deler erfaringer, tanker og følelser med <input type="text" class="blank" data-answer="andre" size="7" /> mennesker. <button class="speak-btn" data-text="Det er en måde at opbygge sociale forbindelser på, hvor man deler erfaringer, tanker og følelser med andre mennesker." title="Afspil sætning" disabled>🔊</button></span> <span>Bekendtskaberne kan <input type="text" class="blank" data-answer="være" size="7" /> mellem personer fra samme socialklasse <input type="text" class="blank" data-answer="eller" size="7" /> mellem personer fra forskellige sociale lag. <button class="speak-btn" data-text="Bekendtskaberne kan være mellem personer fra samme socialklasse eller mellem personer fra forskellige sociale lag." title="Afspil sætning" disabled>🔊</button></span></p>
+        <button onclick="checkAnswers()">Tjek svar</button>
+        <button onclick="showAnswers()">Vis ord, der blev fjernet</button>
+        <div id="answers"><strong>Ord til udfyldning:</strong> <strong>eller</strong>, <strong>være</strong>, <strong>alment</strong>, <strong>andre</strong>, <strong>vigtigt</strong></div>
+
+        <label for="rate">Hastighed (speed): <span id="rateValue">1.0</span></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+
+        <script>
+            function checkAnswers() {
+                let inputs = document.querySelectorAll('input.blank');
+                let allCorrect = true;
+                inputs.forEach(input => {
+                    let answer = input.dataset.answer.toLowerCase();
+                    let user = input.value.trim().toLowerCase();
+                    if(user === answer) {
+                        input.classList.add('correct');
+                        input.classList.remove('incorrect');
+                    } else {
+                        input.classList.add('incorrect');
+                        input.classList.remove('correct');
+                        allCorrect = false;
+                    }
+                });
+                
+                // Активируем или блокируем кнопки прослушивания
+                document.querySelectorAll('.speak-btn').forEach(btn => {
+                    btn.disabled = !allCorrect;
+                });
+            }
+
+            function showAnswers() {
+                document.getElementById('answers').style.display = 'block';
+            }
+
+            function speak(text) {
+                if (!('speechSynthesis' in window)) {
+                    alert("Din browser understøtter ikke tale-syntese.");
+                    return;
+                }
+                const rateInput = document.getElementById('rate');
+                const rate = parseFloat(rateInput.value);
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'da-DK';
+                utterance.rate = rate;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            }
+
+            document.getElementById('rate').addEventListener('input', function() {
+                document.getElementById('rateValue').textContent = this.value;
+            });
+
+            document.querySelectorAll('.speak-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const text = button.dataset.text;
+                    speak(text);
+                });
+            });
+        </script>
+    </body>
+    </html>
+    

@@ -1,0 +1,88 @@
+
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            input.blank { font-size: 1em; padding: 2px 5px; margin: 0 2px; border: 2px solid #ccc; border-radius: 4px; }
+            input.correct { border-color: green; background-color: #d4ffd4; }
+            input.incorrect { border-color: red; background-color: #ffd4d4; }
+            button { margin-top: 20px; font-size: 1em; padding: 10px 20px; margin-right: 10px; cursor: pointer; }
+            .speak-btn { font-size: 1em; padding: 2px 6px; margin-left: 5px; }
+            .speak-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+            #answers { margin-top: 15px; font-style: italic; display: none; }
+            span { display: block; margin-bottom: 10px; }
+            label { display: block; margin-top: 20px; font-weight: bold; }
+            input[type=range] { width: 200px; margin-top: 5px; }
+            #rateValue { font-weight: normal; margin-left: 10px; }
+        </style>
+    </head>
+    <body>
+        <p><span>En skrækhistorie
+Jeg husker den nat som om det var i går. <button class="speak-btn" data-text="En skrækhistorie
+Jeg husker den nat som om det var i går." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg havde netop lagt mig til at sove, da jeg hørte en uhyggelig lyd fra værelset overfor. <button class="speak-btn" data-text="Jeg havde netop lagt mig til at sove, da jeg hørte en uhyggelig lyd fra værelset overfor." title="Afspil sætning" disabled>🔊</button></span> <span>Det var et svagt knirklende og krakeling af træ. <button class="speak-btn" data-text="Det var et svagt knirklende og krakeling af træ." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg lå der og lyttede, men der kom ingen andre lyde. <button class="speak-btn" data-text="Jeg lå der og lyttede, men der kom ingen andre lyde." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg prøvede at ignorere det og lukkede øjnene igen, men jeg kunne ikke sove længere. <button class="speak-btn" data-text="Jeg prøvede at ignorere det og lukkede øjnene igen, men jeg kunne ikke sove længere." title="Afspil sætning" disabled>🔊</button></span> <span>Lyden havde vækket noget i mig, en følelse af frygt og usikkerhed. <button class="speak-btn" data-text="Lyden havde vækket noget i mig, en følelse af frygt og usikkerhed." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg lå der og tænkte på alle de skrækfilm jeg havde set, hvor folk blev udsat for mystiske og ubegribelige ting. <button class="speak-btn" data-text="Jeg lå der og tænkte på alle de skrækfilm jeg havde set, hvor folk blev udsat for mystiske og ubegribelige ting." title="Afspil sætning" disabled>🔊</button></span> <span>Efter et par timer vågnede jeg op igen, denne gang med en følelse af <input type="text" class="blank" data-answer="panikk" size="10" /> i kroppen. <button class="speak-btn" data-text="Efter et par timer vågnede jeg op igen, denne gang med en følelse af panikk i kroppen." title="Afspil sætning" disabled>🔊</button></span> <span>Lyden var stoppet, men jeg vidste at noget var galt. <button class="speak-btn" data-text="Lyden var stoppet, men jeg vidste at noget var galt." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg tog mig sammen og <input type="text" class="blank" data-answer="forsøgte" size="10" /> at gå ud på toilettet for at se om der var sket noget. <button class="speak-btn" data-text="Jeg tog mig sammen og forsøgte at gå ud på toilettet for at se om der var sket noget." title="Afspil sætning" disabled>🔊</button></span> <span>Da jeg kom ind på toilettet, så jeg det første tegn til noget uhyggeligt. <button class="speak-btn" data-text="Da jeg kom ind på toilettet, så jeg det første tegn til noget uhyggeligt." title="Afspil sætning" disabled>🔊</button></span> <span>Der hang en stor, mørk skygge over vandstanden i badekarret. <button class="speak-btn" data-text="Der hang en stor, mørk skygge over vandstanden i badekarret." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg <input type="text" class="blank" data-answer="standsede" size="10" /> op og stirrede på den, men hun forsvandt pludselig. <button class="speak-btn" data-text="Jeg standsede op og stirrede på den, men hun forsvandt pludselig." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg prøvede at fortælle mig selv at det var bare min fantasi, men jeg vidste godt at noget var galt. <button class="speak-btn" data-text="Jeg prøvede at fortælle mig selv at det var bare min fantasi, men jeg vidste godt at noget var galt." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg gik tilbage til sengen og lå der og lyttede igen. <button class="speak-btn" data-text="Jeg gik tilbage til sengen og lå der og lyttede igen." title="Afspil sætning" disabled>🔊</button></span> <span>Denne gang hørte jeg en anden lyd, et svagt hviskende i mit øre. <button class="speak-btn" data-text="Denne gang hørte jeg en anden lyd, et svagt hviskende i mit øre." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg kunne ikke mere sove den nat. <button class="speak-btn" data-text="Jeg kunne ikke mere sove den nat." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg sad oppe og tænkte på alt det <input type="text" class="blank" data-answer="uhyggelige" size="10" /> jeg havde set og hørt. <button class="speak-btn" data-text="Jeg sad oppe og tænkte på alt det uhyggelige jeg havde set og hørt." title="Afspil sætning" disabled>🔊</button></span> <span>Da solen begyndte at stige, gik jeg ud for at se om der var sket noget i byen. <button class="speak-btn" data-text="Da solen begyndte at stige, gik jeg ud for at se om der var sket noget i byen." title="Afspil sætning" disabled>🔊</button></span> <span>Men der var ingen tegn til noget usædvanligt. <button class="speak-btn" data-text="Men der var ingen tegn til noget usædvanligt." title="Afspil sætning" disabled>🔊</button></span> <span>Da jeg kom hjem igen, så jeg en kvinde siddende på min sofa. <button class="speak-btn" data-text="Da jeg kom hjem igen, så jeg en kvinde siddende på min sofa." title="Afspil sætning" disabled>🔊</button></span> <span>Hun var mørkhåret og havde et uhyggeligt smil på læben. <button class="speak-btn" data-text="Hun var mørkhåret og havde et uhyggeligt smil på læben." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg <input type="text" class="blank" data-answer="standsede" size="10" /> op og stirrede på hende, men hun sagde ikke et ord. <button class="speak-btn" data-text="Jeg standsede op og stirrede på hende, men hun sagde ikke et ord." title="Afspil sætning" disabled>🔊</button></span> <span>Så forsvandt hun pludselig. <button class="speak-btn" data-text="Så forsvandt hun pludselig." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg vidste at jeg måtte ud af huset så hurtigt som muligt. <button class="speak-btn" data-text="Jeg vidste at jeg måtte ud af huset så hurtigt som muligt." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg løb ned ad trapperne og ude i byen, hvor jeg <input type="text" class="blank" data-answer="fandt" size="10" /> en politibil. <button class="speak-btn" data-text="Jeg løb ned ad trapperne og ude i byen, hvor jeg fandt en politibil." title="Afspil sætning" disabled>🔊</button></span> <span>De sendte folk til mit hus, men de kunne ikke finde noget usædvanligt. <button class="speak-btn" data-text="De sendte folk til mit hus, men de kunne ikke finde noget usædvanligt." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg har aldrig set den kvinde igen, men jeg kan stadig høre det hviskende i min øre. <button class="speak-btn" data-text="Jeg har aldrig set den kvinde igen, men jeg kan stadig høre det hviskende i min øre." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg ved at der er noget uhyggeligt i verden, og jeg vil altid være på vagt mod det. <button class="speak-btn" data-text="Jeg ved at der er noget uhyggeligt i verden, og jeg vil altid være på vagt mod det." title="Afspil sætning" disabled>🔊</button></span> <span>Slutningen
+Den nat var begyndelsen til en lang række af skrækhistorier omkring mig. <button class="speak-btn" data-text="Slutningen
+Den nat var begyndelsen til en lang række af skrækhistorier omkring mig." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg har aldrig kunnet sove ordentligt igen, fordi jeg er sikker på at der er noget uhyggeligt i verden, som kan dukke op når som helst og overfalle os. <button class="speak-btn" data-text="Jeg har aldrig kunnet sove ordentligt igen, fordi jeg er sikker på at der er noget uhyggeligt i verden, som kan dukke op når som helst og overfalle os." title="Afspil sætning" disabled>🔊</button></span></p>
+        <button onclick="checkAnswers()">Tjek svar</button>
+        <button onclick="showAnswers()">Vis ord, der blev fjernet</button>
+        <div id="answers"><strong>Ord til udfyldning:</strong> <strong>forsøgte</strong>, <strong>panikk</strong>, <strong>fandt</strong>, <strong>standsede</strong>, <strong>uhyggelige</strong></div>
+
+        <label for="rate">Hastighed (speed): <span id="rateValue">1.0</span></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+
+        <script>
+            function checkAnswers() {
+                let inputs = document.querySelectorAll('input.blank');
+                let allCorrect = true;
+                inputs.forEach(input => {
+                    let answer = input.dataset.answer.toLowerCase();
+                    let user = input.value.trim().toLowerCase();
+                    if(user === answer) {
+                        input.classList.add('correct');
+                        input.classList.remove('incorrect');
+                    } else {
+                        input.classList.add('incorrect');
+                        input.classList.remove('correct');
+                        allCorrect = false;
+                    }
+                });
+                
+                // Активируем или блокируем кнопки прослушивания
+                document.querySelectorAll('.speak-btn').forEach(btn => {
+                    btn.disabled = !allCorrect;
+                });
+            }
+
+            function showAnswers() {
+                document.getElementById('answers').style.display = 'block';
+            }
+
+            function speak(text) {
+                if (!('speechSynthesis' in window)) {
+                    alert("Din browser understøtter ikke tale-syntese.");
+                    return;
+                }
+                const rateInput = document.getElementById('rate');
+                const rate = parseFloat(rateInput.value);
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'da-DK';
+                utterance.rate = rate;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            }
+
+            document.getElementById('rate').addEventListener('input', function() {
+                document.getElementById('rateValue').textContent = this.value;
+            });
+
+            document.querySelectorAll('.speak-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const text = button.dataset.text;
+                    speak(text);
+                });
+            });
+        </script>
+    </body>
+    </html>
+    

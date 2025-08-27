@@ -1,0 +1,84 @@
+
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            input.blank { font-size: 1em; padding: 2px 5px; margin: 0 2px; border: 2px solid #ccc; border-radius: 4px; }
+            input.correct { border-color: green; background-color: #d4ffd4; }
+            input.incorrect { border-color: red; background-color: #ffd4d4; }
+            button { margin-top: 20px; font-size: 1em; padding: 10px 20px; margin-right: 10px; cursor: pointer; }
+            .speak-btn { font-size: 1em; padding: 2px 6px; margin-left: 5px; }
+            .speak-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+            #answers { margin-top: 15px; font-style: italic; display: none; }
+            span { display: block; margin-bottom: 10px; }
+            label { display: block; margin-top: 20px; font-weight: bold; }
+            input[type=range] { width: 200px; margin-top: 5px; }
+            #rateValue { font-weight: normal; margin-left: 10px; }
+        </style>
+    </head>
+    <body>
+        <p><span><input type="text" class="blank" data-answer="anbefaling" size="12" /> er et begreb der kan anvendes i mange forskellige sammenhænge. <button class="speak-btn" data-text="Anbefaling er et begreb der kan anvendes i mange forskellige sammenhænge." title="Afspil sætning" disabled>🔊</button></span> <span>Det <input type="text" class="blank" data-answer="handler" size="12" /> om at foreslå noget for en anden person, enten det er en produkt eller en tjeneste. <button class="speak-btn" data-text="Det handler om at foreslå noget for en anden person, enten det er en produkt eller en tjeneste." title="Afspil sætning" disabled>🔊</button></span> <span><input type="text" class="blank" data-answer="anbefalinger" size="12" /> kan være baseret på egne erfaringer og oplevelser, men også på faglige kilder og analyser. <button class="speak-btn" data-text="Anbefalinger kan være baseret på egne erfaringer og oplevelser, men også på faglige kilder og analyser." title="Afspil sætning" disabled>🔊</button></span> <span>En <input type="text" class="blank" data-answer="anbefaling" size="12" /> kan have forskellige formål. <button class="speak-btn" data-text="En anbefaling kan have forskellige formål." title="Afspil sætning" disabled>🔊</button></span> <span>Det kan være at hjælpe andre til at vælge det <input type="text" class="blank" data-answer="rigtige" size="12" /> produkt eller tjeneste for deres behov, eller at give en anden person et bud på hvad de skal gøre i en bestemt situation. <button class="speak-btn" data-text="Det kan være at hjælpe andre til at vælge det rigtige produkt eller tjeneste for deres behov, eller at give en anden person et bud på hvad de skal gøre i en bestemt situation." title="Afspil sætning" disabled>🔊</button></span> <span><input type="text" class="blank" data-answer="anbefalinger" size="12" /> er ofte baseret på en viden <input type="text" class="blank" data-answer="omkring" size="12" /> produkter og tjenester. <button class="speak-btn" data-text="Anbefalinger er ofte baseret på en viden omkring produkter og tjenester." title="Afspil sætning" disabled>🔊</button></span> <span>Det kan være en erfaring med at bruge noget produkt eller service, men også en analyse af forskellige muligheder og konsekvenser. <button class="speak-btn" data-text="Det kan være en erfaring med at bruge noget produkt eller service, men også en analyse af forskellige muligheder og konsekvenser." title="Afspil sætning" disabled>🔊</button></span> <span>En god <input type="text" class="blank" data-answer="anbefaling" size="12" /> skal være objektiv og ærlig. <button class="speak-btn" data-text="En god anbefaling skal være objektiv og ærlig." title="Afspil sætning" disabled>🔊</button></span> <span>Den skal ikke være baseret på personlige fordomme eller interesser, men snarere på faglige kilder og analyser. <button class="speak-btn" data-text="Den skal ikke være baseret på personlige fordomme eller interesser, men snarere på faglige kilder og analyser." title="Afspil sætning" disabled>🔊</button></span> <span>En god <input type="text" class="blank" data-answer="anbefaling" size="12" /> kan hjælpe andre til at vælge det <input type="text" class="blank" data-answer="rigtige" size="12" /> produkt eller tjeneste for deres behov. <button class="speak-btn" data-text="En god anbefaling kan hjælpe andre til at vælge det rigtige produkt eller tjeneste for deres behov." title="Afspil sætning" disabled>🔊</button></span> <span>I dag er <input type="text" class="blank" data-answer="anbefalinger" size="12" /> en vigtig del af vores hverdag. <button class="speak-btn" data-text="I dag er anbefalinger en vigtig del af vores hverdag." title="Afspil sætning" disabled>🔊</button></span> <span>Vi finder dem i reklamer, på sociale medier og hos leverandører af produkter og tjenester. <button class="speak-btn" data-text="Vi finder dem i reklamer, på sociale medier og hos leverandører af produkter og tjenester." title="Afspil sætning" disabled>🔊</button></span> <span><input type="text" class="blank" data-answer="anbefalinger" size="12" /> kan være et værktøj til at hjælpe andre til at træffe de <input type="text" class="blank" data-answer="rigtige" size="12" /> beslutninger <input type="text" class="blank" data-answer="omkring" size="12" /> deres liv og forretning. <button class="speak-btn" data-text="Anbefalinger kan være et værktøj til at hjælpe andre til at træffe de rigtige beslutninger omkring deres liv og forretning." title="Afspil sætning" disabled>🔊</button></span></p>
+        <button onclick="checkAnswers()">Tjek svar</button>
+        <button onclick="showAnswers()">Vis ord, der blev fjernet</button>
+        <div id="answers"><strong>Ord til udfyldning:</strong> <strong>handler</strong>, <strong>anbefalinger</strong>, <strong>omkring</strong>, <strong>rigtige</strong>, <strong>anbefaling</strong></div>
+
+        <label for="rate">Hastighed (speed): <span id="rateValue">1.0</span></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+
+        <script>
+            function checkAnswers() {
+                let inputs = document.querySelectorAll('input.blank');
+                let allCorrect = true;
+                inputs.forEach(input => {
+                    let answer = input.dataset.answer.toLowerCase();
+                    let user = input.value.trim().toLowerCase();
+                    if(user === answer) {
+                        input.classList.add('correct');
+                        input.classList.remove('incorrect');
+                    } else {
+                        input.classList.add('incorrect');
+                        input.classList.remove('correct');
+                        allCorrect = false;
+                    }
+                });
+                
+                // Активируем или блокируем кнопки прослушивания
+                document.querySelectorAll('.speak-btn').forEach(btn => {
+                    btn.disabled = !allCorrect;
+                });
+            }
+
+            function showAnswers() {
+                document.getElementById('answers').style.display = 'block';
+            }
+
+            function speak(text) {
+                if (!('speechSynthesis' in window)) {
+                    alert("Din browser understøtter ikke tale-syntese.");
+                    return;
+                }
+                const rateInput = document.getElementById('rate');
+                const rate = parseFloat(rateInput.value);
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'da-DK';
+                utterance.rate = rate;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            }
+
+            document.getElementById('rate').addEventListener('input', function() {
+                document.getElementById('rateValue').textContent = this.value;
+            });
+
+            document.querySelectorAll('.speak-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const text = button.dataset.text;
+                    speak(text);
+                });
+            });
+        </script>
+    </body>
+    </html>
+    

@@ -1,0 +1,84 @@
+
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            input.blank { font-size: 1em; padding: 2px 5px; margin: 0 2px; border: 2px solid #ccc; border-radius: 4px; }
+            input.correct { border-color: green; background-color: #d4ffd4; }
+            input.incorrect { border-color: red; background-color: #ffd4d4; }
+            button { margin-top: 20px; font-size: 1em; padding: 10px 20px; margin-right: 10px; cursor: pointer; }
+            .speak-btn { font-size: 1em; padding: 2px 6px; margin-left: 5px; }
+            .speak-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+            #answers { margin-top: 15px; font-style: italic; display: none; }
+            span { display: block; margin-bottom: 10px; }
+            label { display: block; margin-top: 20px; font-weight: bold; }
+            input[type=range] { width: 200px; margin-top: 5px; }
+            #rateValue { font-weight: normal; margin-left: 10px; }
+        </style>
+    </head>
+    <body>
+        <p><span>En solrig dag i maj var jeg klar til at gå en tur ud i naturen. <button class="speak-btn" data-text="En solrig dag i maj var jeg klar til at gå en tur ud i naturen." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg havde planlagt den hele ugen over, og nu var det endelig tid til at gøre det. <button class="speak-btn" data-text="Jeg havde planlagt den hele ugen over, og nu var det endelig tid til at gøre det." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg tog min jakke på, lagde mine sneakers på fødderne og åbnede døren ud til haven. <button class="speak-btn" data-text="Jeg tog min jakke på, lagde mine sneakers på fødderne og åbnede døren ud til haven." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg begyndte ved en lille stien, der førte mig ned ad bakken mod en dam i skoven. <button class="speak-btn" data-text="Jeg begyndte ved en lille stien, der førte mig ned ad bakken mod en dam i skoven." title="Afspil sætning" disabled>🔊</button></span> <span>Solen shone over os, og fuglene sang deres <input type="text" class="blank" data-answer="morgensange" size="11" />. <button class="speak-btn" data-text="Solen shone over os, og fuglene sang deres morgensange." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg følte mig lettet af at være ude i naturen igen, hvor jeg kunne nyde frisk <input type="text" class="blank" data-answer="luft" size="11" /> og lyden af vand. <button class="speak-btn" data-text="Jeg følte mig lettet af at være ude i naturen igen, hvor jeg kunne nyde frisk luft og lyden af vand." title="Afspil sætning" disabled>🔊</button></span> <span>Efter et par minutter nåede jeg til dammen. <button class="speak-btn" data-text="Efter et par minutter nåede jeg til dammen." title="Afspil sætning" disabled>🔊</button></span> <span>Den var stor og stille, med en lille bro over midten. <button class="speak-btn" data-text="Den var stor og stille, med en lille bro over midten." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg gik <input type="text" class="blank" data-answer="henover" size="11" /> broen og så mig omkring på de grønne skovegne. <button class="speak-btn" data-text="Jeg gik henover broen og så mig omkring på de grønne skovegne." title="Afspil sætning" disabled>🔊</button></span> <span>Der var flere fugle i luften, der fløj mellem træerne. <button class="speak-btn" data-text="Der var flere fugle i luften, der fløj mellem træerne." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg fortsatte min tur langs dammen til et andet <input type="text" class="blank" data-answer="sted" size="11" />, hvor en lille å løb ud af den. <button class="speak-btn" data-text="Jeg fortsatte min tur langs dammen til et andet sted, hvor en lille å løb ud af den." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg følte mig som en eventyrer, der opdagede nye landskaber. <button class="speak-btn" data-text="Jeg følte mig som en eventyrer, der opdagede nye landskaber." title="Afspil sætning" disabled>🔊</button></span> <span>Solen skinnede ned på vandet og skabte en smuk skygge. <button class="speak-btn" data-text="Solen skinnede ned på vandet og skabte en smuk skygge." title="Afspil sætning" disabled>🔊</button></span> <span>Efter at have fulgt åen et stykke videre, nåede jeg tilbage til haven. <button class="speak-btn" data-text="Efter at have fulgt åen et stykke videre, nåede jeg tilbage til haven." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg var træt men glad for min tur. <button class="speak-btn" data-text="Jeg var træt men glad for min tur." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg havde nydt den friske <input type="text" class="blank" data-answer="luft" size="11" />, lyden af vand og fuglene i naturen. <button class="speak-btn" data-text="Jeg havde nydt den friske luft, lyden af vand og fuglene i naturen." title="Afspil sætning" disabled>🔊</button></span> <span>Det var en dejlig dag udendørs. <button class="speak-btn" data-text="Det var en dejlig dag udendørs." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg gik ind på mit værelse og lagde mig ned på <input type="text" class="blank" data-answer="sengen" size="11" />. <button class="speak-btn" data-text="Jeg gik ind på mit værelse og lagde mig ned på sengen." title="Afspil sætning" disabled>🔊</button></span> <span>Jeg følte mig som om jeg havde haft en god tur. <button class="speak-btn" data-text="Jeg følte mig som om jeg havde haft en god tur." title="Afspil sætning" disabled>🔊</button></span> <span>Solen skinnede stadig ud ad vinduet, og jeg lyttede til fuglene udenfor. <button class="speak-btn" data-text="Solen skinnede stadig ud ad vinduet, og jeg lyttede til fuglene udenfor." title="Afspil sætning" disabled>🔊</button></span> <span>Det var en dejlig dag i maj. <button class="speak-btn" data-text="Det var en dejlig dag i maj." title="Afspil sætning" disabled>🔊</button></span></p>
+        <button onclick="checkAnswers()">Tjek svar</button>
+        <button onclick="showAnswers()">Vis ord, der blev fjernet</button>
+        <div id="answers"><strong>Ord til udfyldning:</strong> <strong>morgensange</strong>, <strong>sengen</strong>, <strong>henover</strong>, <strong>sted</strong>, <strong>luft</strong></div>
+
+        <label for="rate">Hastighed (speed): <span id="rateValue">1.0</span></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+
+        <script>
+            function checkAnswers() {
+                let inputs = document.querySelectorAll('input.blank');
+                let allCorrect = true;
+                inputs.forEach(input => {
+                    let answer = input.dataset.answer.toLowerCase();
+                    let user = input.value.trim().toLowerCase();
+                    if(user === answer) {
+                        input.classList.add('correct');
+                        input.classList.remove('incorrect');
+                    } else {
+                        input.classList.add('incorrect');
+                        input.classList.remove('correct');
+                        allCorrect = false;
+                    }
+                });
+                
+                // Активируем или блокируем кнопки прослушивания
+                document.querySelectorAll('.speak-btn').forEach(btn => {
+                    btn.disabled = !allCorrect;
+                });
+            }
+
+            function showAnswers() {
+                document.getElementById('answers').style.display = 'block';
+            }
+
+            function speak(text) {
+                if (!('speechSynthesis' in window)) {
+                    alert("Din browser understøtter ikke tale-syntese.");
+                    return;
+                }
+                const rateInput = document.getElementById('rate');
+                const rate = parseFloat(rateInput.value);
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'da-DK';
+                utterance.rate = rate;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            }
+
+            document.getElementById('rate').addEventListener('input', function() {
+                document.getElementById('rateValue').textContent = this.value;
+            });
+
+            document.querySelectorAll('.speak-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const text = button.dataset.text;
+                    speak(text);
+                });
+            });
+        </script>
+    </body>
+    </html>
+    

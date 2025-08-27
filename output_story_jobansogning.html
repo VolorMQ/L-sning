@@ -1,0 +1,84 @@
+
+    <html>
+    <head>
+        <meta charset="utf-8" />
+        <style>
+            body { font-family: Arial, sans-serif; padding: 20px; }
+            input.blank { font-size: 1em; padding: 2px 5px; margin: 0 2px; border: 2px solid #ccc; border-radius: 4px; }
+            input.correct { border-color: green; background-color: #d4ffd4; }
+            input.incorrect { border-color: red; background-color: #ffd4d4; }
+            button { margin-top: 20px; font-size: 1em; padding: 10px 20px; margin-right: 10px; cursor: pointer; }
+            .speak-btn { font-size: 1em; padding: 2px 6px; margin-left: 5px; }
+            .speak-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+            #answers { margin-top: 15px; font-style: italic; display: none; }
+            span { display: block; margin-bottom: 10px; }
+            label { display: block; margin-top: 20px; font-weight: bold; }
+            input[type=range] { width: 200px; margin-top: 5px; }
+            #rateValue { font-weight: normal; margin-left: 10px; }
+        </style>
+    </head>
+    <body>
+        <p><span>En jobansøgning er et dokument, der skal bruges til at søge om en stilling i et firma eller organisation. <button class="speak-btn" data-text="En jobansøgning er et dokument, der skal bruges til at søge om en stilling i et firma eller organisation." title="Afspil sætning" disabled>🔊</button></span> <span>Det er vigtigt, at ansøgeren har en god forståelse af, hvad de <input type="text" class="blank" data-answer="søger" size="8" /> og hvorfor de er den rette kandidat til stillingen. <button class="speak-btn" data-text="Det er vigtigt, at ansøgeren har en god forståelse af, hvad de søger og hvorfor de er den rette kandidat til stillingen." title="Afspil sætning" disabled>🔊</button></span> <span>En jobansøgning består typisk af flere dele: En introduktion, <input type="text" class="blank" data-answer="hvor" size="8" /> man præsenterer sig selv og beskriver sin baggrund. <button class="speak-btn" data-text="En jobansøgning består typisk af flere dele: En introduktion, hvor man præsenterer sig selv og beskriver sin baggrund." title="Afspil sætning" disabled>🔊</button></span> <span>Derefter følger en beskrivelse af, hvad man kan tilbyde i forhold til stillingens krav og opgaver. <button class="speak-btn" data-text="Derefter følger en beskrivelse af, hvad man kan tilbyde i forhold til stillingens krav og opgaver." title="Afspil sætning" disabled>🔊</button></span> <span>I den sidste del af ansøgningen skal man gerne give eksempler på sine erfaringer og resultater fra tidligere job eller projekter. <button class="speak-btn" data-text="I den sidste del af ansøgningen skal man gerne give eksempler på sine erfaringer og resultater fra tidligere job eller projekter." title="Afspil sætning" disabled>🔊</button></span> <span>Dette hjælper med at vise, hvorvidt man har de nødvendige færdigheder og kompetencer til stillingen. <button class="speak-btn" data-text="Dette hjælper med at vise, hvorvidt man har de nødvendige færdigheder og kompetencer til stillingen." title="Afspil sætning" disabled>🔊</button></span> <span>En god jobansøgning skal <input type="text" class="blank" data-answer="være" size="8" /> kortfattet, men samtidig indeholde alle relevante oplysninger om ansøgeren. <button class="speak-btn" data-text="En god jobansøgning skal være kortfattet, men samtidig indeholde alle relevante oplysninger om ansøgeren." title="Afspil sætning" disabled>🔊</button></span> <span>Det er derfor vigtigt at bruge en klar og konciserende tekststil og ikke overdrive med informationer. <button class="speak-btn" data-text="Det er derfor vigtigt at bruge en klar og konciserende tekststil og ikke overdrive med informationer." title="Afspil sætning" disabled>🔊</button></span> <span>Det er afgørende, at ansøgeren har en god forståelse af stillingens krav og kan beskrive, <input type="text" class="blank" data-answer="hvordan" size="8" /> de kan tilbyde værdi i rollen. <button class="speak-btn" data-text="Det er afgørende, at ansøgeren har en god forståelse af stillingens krav og kan beskrive, hvordan de kan tilbyde værdi i rollen." title="Afspil sætning" disabled>🔊</button></span> <span>En jobansøgning skal <input type="text" class="blank" data-answer="være" size="8" /> personligt og ærligt skrevet, men samtidig professionelt og pålideligt. <button class="speak-btn" data-text="En jobansøgning skal være personligt og ærligt skrevet, men samtidig professionelt og pålideligt." title="Afspil sætning" disabled>🔊</button></span> <span>En god jobansøgning er en vigtig del af ansættelsesprocessen, og det kan hjælpe med at øge chancen for at blive valgt til stillingen. <button class="speak-btn" data-text="En god jobansøgning er en vigtig del af ansættelsesprocessen, og det kan hjælpe med at øge chancen for at blive valgt til stillingen." title="Afspil sætning" disabled>🔊</button></span> <span>Derfor skal man tage tid til at skrive en god jobansøgning og ikke bare sende et standardiseret brev eller mail. <button class="speak-btn" data-text="Derfor skal man tage tid til at skrive en god jobansøgning og ikke bare sende et standardiseret brev eller mail." title="Afspil sætning" disabled>🔊</button></span> <span>En jobansøgning er et dokument, der kan hjælpe med at vise ansøgerens kompetencer og erfaringer i forhold til stillingens krav. <button class="speak-btn" data-text="En jobansøgning er et dokument, der kan hjælpe med at vise ansøgerens kompetencer og erfaringer i forhold til stillingens krav." title="Afspil sætning" disabled>🔊</button></span> <span>Det er en god måde at præsentere sig selv på markedet og øge chancen for at blive valgt til stillingen. <button class="speak-btn" data-text="Det er en god måde at præsentere sig selv på markedet og øge chancen for at blive valgt til stillingen." title="Afspil sætning" disabled>🔊</button></span> <span>En jobansøgning skal <input type="text" class="blank" data-answer="være" size="8" /> skrevet med omtanke og <input type="text" class="blank" data-answer="ærlighed" size="8" />, men samtidig professionelt og pålideligt. <button class="speak-btn" data-text="En jobansøgning skal være skrevet med omtanke og ærlighed, men samtidig professionelt og pålideligt." title="Afspil sætning" disabled>🔊</button></span> <span>Det er afgørende, at ansøgeren har en god forståelse af stillingens krav og kan beskrive, <input type="text" class="blank" data-answer="hvordan" size="8" /> de kan tilbyde værdi i rollen. <button class="speak-btn" data-text="Det er afgørende, at ansøgeren har en god forståelse af stillingens krav og kan beskrive, hvordan de kan tilbyde værdi i rollen." title="Afspil sætning" disabled>🔊</button></span> <span>En jobansøgning skal <input type="text" class="blank" data-answer="være" size="8" /> personligt skrevet, men samtidig indeholde alle relevante oplysninger om ansøgeren. <button class="speak-btn" data-text="En jobansøgning skal være personligt skrevet, men samtidig indeholde alle relevante oplysninger om ansøgeren." title="Afspil sætning" disabled>🔊</button></span> <span>En god jobansøgning er en vigtig del af ansættelsesprocessen og kan hjælpe med at øge chancen for at blive valgt til stillingen. <button class="speak-btn" data-text="En god jobansøgning er en vigtig del af ansættelsesprocessen og kan hjælpe med at øge chancen for at blive valgt til stillingen." title="Afspil sætning" disabled>🔊</button></span> <span>Derfor skal man tage tid til at skrive en god jobansøgning og ikke bare sende et standardiseret brev eller mail. <button class="speak-btn" data-text="Derfor skal man tage tid til at skrive en god jobansøgning og ikke bare sende et standardiseret brev eller mail." title="Afspil sætning" disabled>🔊</button></span></p>
+        <button onclick="checkAnswers()">Tjek svar</button>
+        <button onclick="showAnswers()">Vis ord, der blev fjernet</button>
+        <div id="answers"><strong>Ord til udfyldning:</strong> <strong>søger</strong>, <strong>hvordan</strong>, <strong>være</strong>, <strong>ærlighed</strong>, <strong>hvor</strong></div>
+
+        <label for="rate">Hastighed (speed): <span id="rateValue">1.0</span></label>
+        <input type="range" id="rate" min="0.5" max="2" step="0.1" value="1">
+
+        <script>
+            function checkAnswers() {
+                let inputs = document.querySelectorAll('input.blank');
+                let allCorrect = true;
+                inputs.forEach(input => {
+                    let answer = input.dataset.answer.toLowerCase();
+                    let user = input.value.trim().toLowerCase();
+                    if(user === answer) {
+                        input.classList.add('correct');
+                        input.classList.remove('incorrect');
+                    } else {
+                        input.classList.add('incorrect');
+                        input.classList.remove('correct');
+                        allCorrect = false;
+                    }
+                });
+                
+                // Активируем или блокируем кнопки прослушивания
+                document.querySelectorAll('.speak-btn').forEach(btn => {
+                    btn.disabled = !allCorrect;
+                });
+            }
+
+            function showAnswers() {
+                document.getElementById('answers').style.display = 'block';
+            }
+
+            function speak(text) {
+                if (!('speechSynthesis' in window)) {
+                    alert("Din browser understøtter ikke tale-syntese.");
+                    return;
+                }
+                const rateInput = document.getElementById('rate');
+                const rate = parseFloat(rateInput.value);
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'da-DK';
+                utterance.rate = rate;
+                window.speechSynthesis.cancel();
+                window.speechSynthesis.speak(utterance);
+            }
+
+            document.getElementById('rate').addEventListener('input', function() {
+                document.getElementById('rateValue').textContent = this.value;
+            });
+
+            document.querySelectorAll('.speak-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const text = button.dataset.text;
+                    speak(text);
+                });
+            });
+        </script>
+    </body>
+    </html>
+    
